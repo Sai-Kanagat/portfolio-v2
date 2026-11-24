@@ -101,7 +101,7 @@ try{if(localStorage.getItem('sk_consent')==='denied'&&!localStorage.getItem('sk_
     /* tile backgrounds */
     /* demo thumbnails — real preview image + dark scrim so the tile text stays readable */
     .demo-tile-bg.bg-agora, .demo-tile-bg.bg-hands, .demo-tile-bg.bg-balls,
-    .demo-tile-bg.bg-roas, .demo-tile-bg.bg-poster, .demo-tile-bg.bg-audio, .demo-tile-bg.bg-cortex, .demo-tile-bg.bg-melt, .demo-tile-bg.bg-ad-autopsy, .demo-tile-bg.bg-shadow {
+    .demo-tile-bg.bg-roas, .demo-tile-bg.bg-poster, .demo-tile-bg.bg-audio, .demo-tile-bg.bg-cortex, .demo-tile-bg.bg-melt, .demo-tile-bg.bg-ad-autopsy, .demo-tile-bg.bg-shadow, .demo-tile-bg.bg-growth-sim {
       position: absolute !important; inset: 0 !important; height: auto !important;
       background-size: cover !important; background-position: center top !important; background-repeat: no-repeat !important;
     }
@@ -112,6 +112,7 @@ try{if(localStorage.getItem('sk_consent')==='denied'&&!localStorage.getItem('sk_
     .demo-tile-bg.bg-hands  { background-image: url('assets/images/DEMOS/hands.jpg') !important; }
     .demo-tile-bg.bg-balls  { background-image: url('assets/images/DEMOS/balls.jpg') !important; }
     .demo-tile-bg.bg-ad-autopsy { background-image: url('assets/images/DEMOS/ad-autopsy.jpg') !important; }
+    .demo-tile-bg.bg-growth-sim { background-image: url('assets/images/DEMOS/growth-sim.jpg') !important; }
     .demo-tile-bg.bg-roas   { background-image: url('assets/images/DEMOS/roas.jpg') !important; }
     .demo-tile-bg.bg-poster { background-image: url('assets/images/DEMOS/poster.jpg') !important; }
     .demo-tile-bg.bg-audio  { background-image: url('assets/images/DEMOS/audio.jpg') !important; }
@@ -190,6 +191,25 @@ try{if(localStorage.getItem('sk_consent')==='denied'&&!localStorage.getItem('sk_
               <span class="demo-tile-tag">GLSL Shaders</span>
             </div>
             <div class="demo-tile-cta">Play Melt Sprint →</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="/growth-sim" class="demo-tile" data-cat="marketing games">
+        <div class="demo-tile-bg bg-growth-sim"></div>
+        <div class="demo-tile-content">
+          <div>
+            <div class="demo-tile-num">New · Marketing Game</div>
+            <h2 class="demo-tile-title" style="margin: 14px 0 0;">Funnel<br><span style="color: rgba(245,240,232,0.6); font-size: 0.42em; letter-spacing: 0.18em;">PINBALL</span></h2>
+          </div>
+          <div class="demo-tile-meta">
+            <p class="demo-tile-desc">A growth model you can watch. Balls fall through a physics funnel from impression to repeat customer, gates sized by your conversion rates, beside live CAC, LTV, payback and a 12-month cohort chart. Find the bottleneck, compare two scenarios, share the link.</p>
+            <div class="demo-tile-tags">
+              <span class="demo-tile-tag">Growth Model</span>
+              <span class="demo-tile-tag">Physics</span>
+              <span class="demo-tile-tag">Unit Economics</span>
+            </div>
+            <div class="demo-tile-cta">Launch Funnel Pinball →</div>
           </div>
         </div>
       </a>

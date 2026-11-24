@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Consent Mode v2 default: denied inside EEA/UK/Switzerland (GDPR), granted elsewhere -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted','functionality_storage':'granted','security_storage':'granted','wait_for_update':500});
+gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],'wait_for_update':500});
+try{if(localStorage.getItem('sk_consent')==='denied'&&!localStorage.getItem('sk_consent_v2')){localStorage.setItem('sk_consent_v2','denied');}localStorage.removeItem('sk_consent');var c=localStorage.getItem('sk_consent_v2');if(c==='granted'){gtag('consent','update',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});}else if(c==='denied'){gtag('consent','update',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied'});}}catch(e){}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRGXD7ZC');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funnel Pinball | Sai Kanagat</title>
+<meta name="description" content="A growth model you can watch. Balls fall through an ad-to-repeat-customer funnel while CAC, LTV, payback and profit update from the same inputs. Find the bottleneck, compare two scenarios, share the link.">
+<link rel="canonical" href="https://saikanagat.com/growth-sim">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Funnel Pinball | Sai Kanagat">
+<meta property="og:description" content="A growth model you can watch: a physics funnel plus live CAC, LTV, payback and profit. Runs in your browser.">
+<meta property="og:image" content="https://saikanagat.com/assets/images/DEMOS/growth-sim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+  :root{--bg:#0a0a0a;--paper:#f5f0e8;--dim:rgba(245,240,232,.66);--line:rgba(245,240,232,.14);--green:#3FE07A;--red:#E5483B;--amber:#F4A93D;--accent:#1F40C7;}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--font-mono,monospace);min-height:100%}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  .demo-back{position:fixed;top:18px;left:18px;z-index:30;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(10,10,10,.78);border:1px solid var(--line);padding:10px 14px;border-radius:2px;text-decoration:none}
+  .demo-back:hover{border-color:var(--paper)}
+  .wrap{max-width:1180px;margin:0 auto;padding:88px 24px 72px}
+  h1{font-family:var(--font-display,'Unbounded',sans-serif);font-weight:900;letter-spacing:-.03em;font-size:clamp(34px,6vw,64px);margin:0 0 12px;line-height:.98}
+  h2{font-family:var(--font-display,'Unbounded',sans-serif);font-weight:800;font-size:.95rem;letter-spacing:-.01em;margin:0 0 14px}
+  .lede{color:var(--dim);font-size:.8rem;line-height:1.65;max-width:680px;margin:0 0 28px}
+  .layout{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:28px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  .boardcol{position:sticky;top:16px}
+  @media(max-width:900px){.boardcol{position:static}}
+  .panel{border:1px solid var(--line);border-radius:8px;padding:20px;background:rgba(245,240,232,.02);margin-bottom:20px}
+  #board{display:block;width:100%;max-width:400px;aspect-ratio:360/636;border:1px solid var(--line);border-radius:8px;background:rgba(245,240,232,.015);margin:0 auto}
+  .boardnote{font-size:.64rem;line-height:1.55;color:var(--dim);margin:10px 0 0}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{background:transparent;border:1px solid var(--line);border-radius:2px;padding:9px 12px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .btn:hover{border-color:var(--paper)}
+  .btn:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+  .btn.on{background:var(--paper);color:var(--bg);border-color:var(--paper)}
+  .btn.go{border-color:var(--green);color:var(--green)}
+  .btn.go.on{background:var(--green);color:var(--bg)}
+  .tabs{display:none;gap:8px;margin:0 0 16px}
+  .cmp .tabs{display:flex}
+  .ctrl{margin-bottom:16px}
+  .ctrl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:12px}
+  .ctrl-label{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .ctrl-val{font-family:var(--font-display,sans-serif);font-weight:700;font-size:.98rem}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:var(--line);border-radius:3px;outline:none;margin:6px 0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--green)}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--green);cursor:pointer;border:3px solid var(--bg)}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  @media(max-width:560px){.inputs{grid-template-columns:1fr}}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--bg);padding:14px 14px 12px}
+  .stat .k{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .stat .v{font-family:var(--font-display,sans-serif);font-weight:700;font-size:1.1rem;margin-top:5px;line-height:1.25}
+  .stat .v small{display:block;font-family:var(--font-mono,monospace);font-weight:400;font-size:.6rem;color:var(--dim);margin-top:3px;letter-spacing:.02em}
+  .stat .ab{display:flex;gap:8px;align-items:baseline;font-size:.95rem}
+  .stat .ab i{font-style:normal;font-family:var(--font-mono,monospace);font-size:.58rem;color:var(--dim);width:12px}
+  .pos{color:var(--green)}.neg{color:var(--red)}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:6px;font-size:.76rem;line-height:1.55;background:rgba(245,240,232,.05)}
+  canvas#chart{display:block;width:100%;height:230px;border:1px solid var(--line);border-radius:6px;background:rgba(245,240,232,.015)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.62rem;color:var(--dim);margin-top:10px}
+  .legend b{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+  .bn-out{margin-top:14px;font-size:.78rem;line-height:1.6}
+  .bn-out strong{font-family:var(--font-display,sans-serif);font-size:1rem;display:block;margin-bottom:4px}
+  .bn-list{margin:12px 0 0;padding:0;list-style:none}
+  .bn-list li{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:.64rem;padding:4px 0}
+  @media(max-width:560px){.bn-list li{grid-template-columns:96px 1fr 70px}}
+  .bn-list .bar{height:6px;background:var(--line);border-radius:3px;position:relative}
+  .bn-list .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--paper);border-radius:3px;opacity:.45}
+  .bn-list li.top .bar span{background:var(--green);opacity:1}
+  .bn-list .n{text-align:right}
+  .assump{font-size:.66rem;line-height:1.7;color:var(--dim);max-width:760px}
+  .status{font-size:.64rem;color:var(--green);min-height:1em}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRGXD7ZC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a href="../demos.html" class="demo-back">&larr; Demos</a>
+
+<div class="wrap" id="app">
+  <h1>Funnel Pinball</h1>
+  <p class="lede">A growth model you can watch. People fall through six stages, from impression to repeat customer. Each gate is sized by your conversion rate, and the dashboard is computed from the same inputs by formula. Drag a slider and see which stage is costing you the most profit.</p>
+
+  <div class="layout">
+    <div class="boardcol">
+      <canvas id="board" width="360" height="636" role="img" aria-label="Physics funnel. Balls representing people fall through six stages: impressions, clicks, visits, signups, customers, repeat."></canvas>
+      <p class="boardnote">Each gate passes balls at its set rate in expectation. Lower stages are topped up with sampled balls so rare conversions stay visible, so read each gate's rate, not the ball counts. Capped at 160 balls and paused when the tab is hidden.</p>
+      <div class="row" style="margin-top:12px;justify-content:center">
+        <button class="btn" id="pause" type="button">Pause</button>
+        <button class="btn" id="reset" type="button">Clear balls</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Scenario</h2>
+        <div class="row" id="presets" style="margin-bottom:14px">
+          <button class="btn" type="button" data-preset="d2c">D2C skincare</button>
+          <button class="btn" type="button" data-preset="saas">SaaS freemium</button>
+          <button class="btn" type="button" data-preset="resto">Local restaurant</button>
+        </div>
+        <div class="row" style="margin-bottom:16px">
+          <button class="btn" id="cmpbtn" type="button" aria-pressed="false">Compare two scenarios</button>
+          <button class="btn" id="share" type="button">Copy share link</button>
+          <span class="status" id="status" role="status"></span>
+        </div>
+        <div class="tabs" id="tabs">
+          <button class="btn on" type="button" data-sc="A">Editing A</button>
+          <button class="btn" type="button" data-sc="B">Editing B</button>
+        </div>
+        <div class="inputs" id="inputs"></div>
+        <p class="assump" style="margin:6px 0 0">Presets are fictional businesses with made-up numbers, there to show how the model behaves.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Unit economics</h2>
+        <div class="stats" id="stats"></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+
+      <div class="panel">
+        <h2 id="charttitle">12-month cohort revenue</h2>
+        <canvas id="chart" width="900" height="230" role="img" aria-label="Chart of monthly revenue over 12 months by monthly cohort."></canvas>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Find the bottleneck</h2>
+        <div class="row">
+          <button class="btn go" id="bnbtn" type="button" aria-pressed="false">Find the bottleneck</button>
+        </div>
+        <div class="bn-out" id="bnout">Tests a 10% improvement at each stage, one at a time, and shows which one adds the most profit over 12 months.</div>
+        <ul class="bn-list" id="bnlist"></ul>
+      </div>
+
+      <div class="panel">
+        <h2>How it is computed</h2>
+        <p class="assump">
+          Impressions = budget / CPM x 1,000. Each stage multiplies by its rate: CTR, click to visit, landing conversion (visit to signup), activation (signup to first purchase). Customers are the new buyers each month.<br>
+          CAC = budget / customers. Monthly gross profit per customer = AOV x purchases per month x margin. LTV = that, divided by monthly churn. Payback = CAC / monthly gross profit per customer.<br>
+          Steady-state profit = customers x LTV minus budget, assuming the same budget every month until the customer base stops growing. Month-1 profit counts only the first cohort.<br>
+          The bottleneck test lifts one rate by 10% (churn is cut by 10%), keeps rates under a sensible ceiling, and compares 12-month cumulative profit. Equal relative lifts near the top of the funnel are worth the same, so ties go to the leakiest stage.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" integrity="sha384-OqQP3UcU7efkEYDRjGmQou2uEvzGFGRtwdYXTjnupeB9cWogSgQ4BOhyklFBYbBR" crossorigin="anonymous"></script>
+<script>
+(function(){
+  'use strict';
+  /* ---------- config ---------- */
+  var CFG=[
+    {k:'budget',label:'Monthly budget',min:500,max:100000,step:500,f:function(v){return eur(v);}},
+    {k:'cpm',label:'CPM',min:2,max:80,step:0.5,f:function(v){return '€'+v.toFixed(1);}},
+    {k:'ctr',label:'Click-through rate',min:0.2,max:6,step:0.1,f:function(v){return v.toFixed(1)+'%';}},
+    {k:'visit',label:'Click to visit',min:40,max:98,step:1,f:function(v){return v.toFixed(0)+'%';}},
+    {k:'cvr',label:'Landing conversion',min:0.5,max:25,step:0.1,f:function(v){return v.toFixed(1)+'%';}},
+    {k:'act',label:'Activation',min:2,max:95,step:1,f:function(v){return v.toFixed(0)+'%';}},
+    {k:'aov',label:'Average order value',min:5,max:500,step:1,f:function(v){return eur(v);}},
+    {k:'ppm',label:'Orders per active month',min:0.1,max:4,step:0.05,f:function(v){return v.toFixed(2)+'x';}},
+    {k:'margin',label:'Gross margin',min:10,max:95,step:1,f:function(v){return v.toFixed(0)+'%';}},
+    {k:'churn',label:'Monthly churn',min:1,max:40,step:0.5,f:function(v){return v.toFixed(1)+'%';}}
+  ];
+  var KEYS=CFG.map(function(c){return c.k;});
+  var PRESETS={
+    d2c:{budget:12000,cpm:14,ctr:1.4,visit:82,cvr:4.5,act:45,aov:46,ppm:0.35,margin:72,churn:14},
+    saas:{budget:20000,cpm:32,ctr:0.9,visit:78,cvr:6,act:12,aov:39,ppm:1,margin:85,churn:3.5},
+    resto:{budget:1500,cpm:9,ctr:1.8,visit:70,cvr:9,act:78,aov:34,ppm:0.8,margin:62,churn:18}
+  };
+  var STAGES=['Impressions','Clicks','Visits','Signups','Customers','Repeat'];
+  var GATES=['CTR','Click to visit','Landing conversion','Activation','Retention'];
+  var CEIL=[10,98,50,98]; // percent ceilings for the first four rates in the bottleneck test
+
+  function eur(n){var s=n<0?'-':'';return s+'€'+Math.round(Math.abs(n)).toLocaleString('en-US');}
+  function compact(n){if(n>=1e6)return (n/1e6).toFixed(n>=1e7?0:1)+'M';if(n>=1e3)return (n/1e3).toFixed(n>=1e4?0:1)+'k';return Math.round(n)+'';}
+  function clone(o){var r={};for(var k in o)r[k]=o[k];return r;}
+
+  /* ---------- model (formulas, no ball counts) ---------- */
+  function model(p){
+    var churn=p.churn/100;
+    var imp=p.budget/p.cpm*1000;
+    var clicks=imp*p.ctr/100, visits=clicks*p.visit/100, signups=visits*p.cvr/100, cust=signups*p.act/100;
+    var gpm=p.aov*p.ppm*p.margin/100, revpm=p.aov*p.ppm;
+    var cac=cust>0?p.budget/cust:Infinity;
+    var ltv=gpm/churn;
+    var ratio=isFinite(cac)&&cac>0?ltv/cac:0;
+    var payback=gpm>0?cac/gpm:Infinity;
+    var ss=cust*ltv-p.budget, m1=cust*gpm-p.budget;
+    var rev=[],gp=[],cohorts=[],cum=0,m,k;
+    for(m=1;m<=12;m++){
+      var row=[],tot=0;
+      for(k=1;k<=m;k++){var r=cust*Math.pow(1-churn,m-k)*revpm;row.push(r);tot+=r;}
+      cohorts.push(row);rev.push(tot);
+      var g=tot*p.margin/100;gp.push(g);cum+=g-p.budget;
+    }
+    return {imp:imp,clicks:clicks,visits:visits,signups:signups,cust:cust,rep:cust*(1-churn),gpm:gpm,cac:cac,ltv:ltv,ratio:ratio,payback:payback,ss:ss,m1:m1,rev:rev,gp:gp,cohorts:cohorts,cum12:cum,spend:p.budget,
+      counts:[imp,clicks,visits,signups,cust,cust*(1-churn)]};
+  }
+  function rates(p){return [p.ctr/100,p.visit/100,p.cvr/100,p.act/100,1-p.churn/100];}
+
+  function bottleneck(p){
+    var base=model(p).cum12,res=[],r=rates(p);
+    for(var g=0;g<5;g++){
+      var q=clone(p),before,after;
+      if(g<4){var key=['ctr','visit','cvr','act'][g];before=q[key];after=Math.min(before*1.1,Math.max(before,CEIL[g]));q[key]=after;}
+      else{before=q.churn;after=Math.max(before*0.9,0.5);q.churn=after;}
+      res.push({g:g,gain:model(q).cum12-base,rate:r[g],before:before,after:after});
+    }
+    res.sort(function(a,b){var d=b.gain-a.gain;if(Math.abs(d)<=Math.max(1e-6,Math.abs(b.gain)*0.0005))return a.rate-b.rate;return d;});
+    var topGain=res[0].gain;
+    res.forEach(function(r){r.top=topGain>0&&Math.abs(r.gain-topGain)<=Math.max(1e-6,topGain*0.0005);});
+    return res;
+  }
+
+  /* ---------- state ---------- */
+  var S={A:clone(PRESETS.d2c),B:null};
+  var cur='A',compare=false,bnOn=false,bnRes=null;
+  var inputsEl=document.getElementById('inputs'),sliders={},vals={};
+  CFG.forEach(function(c){
+    var d=document.createElement('div');d.className='ctrl';
+    d.innerHTML='<div class="ctrl-head"><label class="ctrl-label" for="in-'+c.k+'">'+c.label+'</label><span class="ctrl-val" id="v-'+c.k+'"></span></div><input type="range" id="in-'+c.k+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'">';
+    inputsEl.appendChild(d);
+    sliders[c.k]=d.querySelector('input');vals[c.k]=d.querySelector('.ctrl-val');
+    sliders[c.k].addEventListener('input',onInput);
+  });
+  function clampP(p){CFG.forEach(function(c){var v=+p[c.k];if(!isFinite(v))v=PRESETS.d2c[c.k];p[c.k]=Math.min(c.max,Math.max(c.min,v));});return p;}
+  function syncInputs(){var p=S[cur];CFG.forEach(function(c){sliders[c.k].value=p[c.k];vals[c.k].textContent=c.f(p[c.k]);});}
+  function onInput(){var p=S[cur];CFG.forEach(function(c){p[c.k]=+sliders[c.k].value;vals[c.k].textContent=c.f(p[c.k]);});refresh(true);}
+
+  /* ---------- dashboard ---------- */
+  var statsEl=document.getElementById('stats'),verdictEl=document.getElementById('verdict');
+  function payTxt(m){return isFinite(m)&&m<=60?m.toFixed(1)+' mo':(isFinite(m)?'60+ mo':'never');}
+  var METRICS=[
+    {k:'CAC',get:function(m){return m.cac;},f:function(v){return isFinite(v)?eur(v):'n/a';},better:-1},
+    {k:'LTV',get:function(m){return m.ltv;},f:eur,better:1},
+    {k:'LTV : CAC',get:function(m){return m.ratio;},f:function(v){return v.toFixed(2)+'x';},better:1},
+    {k:'Payback',get:function(m){return m.payback;},f:payTxt,better:-1},
+    {k:'Monthly profit, steady state',get:function(m){return m.ss;},f:eur,better:1,sign:true},
+    {k:'Month-1 profit',get:function(m){return m.m1;},f:eur,better:1,sign:true},
+    {k:'New customers / mo',get:function(m){return m.cust;},f:function(v){return v<100?v.toFixed(1):Math.round(v).toLocaleString('en-US');},better:1},
+    {k:'12-month profit',get:function(m){return m.cum12;},f:eur,better:1,sign:true},
+    {k:'Gross profit / customer / mo',get:function(m){return m.gpm;},f:function(v){return '€'+v.toFixed(2);},better:1}
+  ];
+  function renderStats(mA,mB){
+    var h='';
+    METRICS.forEach(function(x){
+      var a=x.get(mA),cls=x.sign?(a>=0?'pos':'neg'):'';
+      if(!compare){h+='<div class="stat"><div class="k">'+x.k+'</div><div class="v '+cls+'">'+x.f(a)+'</div></div>';return;}
+      var b=x.get(mB),win=0;
+      if(a!==b){win=(x.better>0?(a>b?1:-1):(a<b?1:-1));}
+      h+='<div class="stat"><div class="k">'+x.k+'</div><div class="v">'+
+        '<div class="ab"><i>A</i><span class="'+(win===1?'pos':'')+'">'+x.f(a)+'</span></div>'+
+        '<div class="ab"><i>B</i><span class="'+(win===-1?'pos':'')+'">'+x.f(b)+'</span></div></div></div>';
+    });
+    statsEl.innerHTML=h;
+  }
+  function verdictFor(m,name){
+    var r=m.ratio,t;
+    if(!isFinite(m.cac)){t='No customers at these settings.';}
+    else if(r<1)t='LTV is below CAC: each customer costs more to win than they return. Payback '+payTxt(m.payback)+'.';
+    else if(r<3)t='LTV : CAC of '+r.toFixed(1)+'x. Workable but thin; the usual healthy mark is 3x or more. Payback '+payTxt(m.payback)+'.';
+    else t='LTV : CAC of '+r.toFixed(1)+'x with payback in '+payTxt(m.payback)+'. Healthy on paper; check whether the rates hold as budget scales.';
+    return (name?name+': ':'')+t;
+  }
+
+  /* ---------- chart ---------- */
+  var chart=document.getElementById('chart'),cx=chart.getContext('2d');
+  function drawChart(mA,mB){
+    var dpr=window.devicePixelRatio||1,cw=chart.clientWidth,ch=chart.clientHeight;
+    if(!cw)return;
+    chart.width=cw*dpr;chart.height=ch*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,cw,ch);
+    var padL=48,padR=12,padT=12,padB=26,W=cw-padL-padR,H=ch-padT-padB;
+    var maxV=Math.max(mA.rev[11],mA.spend,compare?mB.rev[11]:0,compare?mB.spend:0)*1.08||1;
+    function Y(v){return padT+H-(v/maxV)*H;}
+    cx.font='10px monospace';cx.textBaseline='middle';
+    for(var i=0;i<=4;i++){var v=maxV*i/4,y=Y(v);cx.strokeStyle='rgba(245,240,232,0.1)';cx.beginPath();cx.moveTo(padL,y);cx.lineTo(cw-padR,y);cx.stroke();cx.fillStyle='rgba(245,240,232,0.6)';cx.textAlign='right';cx.fillText(compact(v),padL-6,y);}
+    var bw=W/12;
+    cx.textAlign='center';cx.fillStyle='rgba(245,240,232,0.6)';
+    for(var m=0;m<12;m++){if(m%2===0||bw>34)cx.fillText('M'+(m+1),padL+bw*m+bw/2,ch-10);}
+    if(!compare){
+      for(m=0;m<12;m++){
+        var base=0,row=mA.cohorts[m];
+        for(var k=0;k<row.length;k++){
+          var top=Y(base+row[k]),bot=Y(base);
+          cx.fillStyle=(k%2===0)?'rgba(63,224,122,0.85)':'rgba(63,224,122,0.5)';
+          cx.fillRect(padL+bw*m+bw*0.14,top,bw*0.72,Math.max(0,bot-top)-(row[k]>0?0.5:0));
+          base+=row[k];
+        }
+      }
+    }else{
+      function line(arr,col){cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();arr.forEach(function(v,i){var x=padL+bw*i+bw/2;i?cx.lineTo(x,Y(v)):cx.moveTo(x,Y(v));});cx.stroke();cx.fillStyle=col;arr.forEach(function(v,i){cx.beginPath();cx.arc(padL+bw*i+bw/2,Y(v),2.5,0,7);cx.fill();});}
+      line(mA.rev,'#3FE07A');line(mB.rev,'#F4A93D');
+    }
+    // spend line(s)
+    cx.setLineDash([5,4]);cx.lineWidth=1.2;
+    function spend(v,col){cx.strokeStyle=col;cx.beginPath();cx.moveTo(padL,Y(v));cx.lineTo(cw-padR,Y(v));cx.stroke();}
+    spend(mA.spend,'rgba(245,240,232,0.75)');if(compare&&mB.spend!==mA.spend)spend(mB.spend,'rgba(244,169,61,0.8)');
+    cx.setLineDash([]);
+    var lg=document.getElementById('legend');
+    if(!compare){lg.innerHTML='<span><b style="background:rgba(63,224,122,.85)"></b>Each layer is one monthly cohort of new customers</span><span><b style="background:none;border-top:1px dashed #f5f0e8;height:0;vertical-align:3px"></b>Monthly ad spend</span>';}
+    else{lg.innerHTML='<span><b style="background:#3FE07A"></b>Scenario A revenue</span><span><b style="background:#F4A93D"></b>Scenario B revenue</span><span><b style="background:none;border-top:1px dashed #f5f0e8;height:0;vertical-align:3px"></b>Monthly spend</span>';}
+    document.getElementById('charttitle').textContent=compare?'12-month revenue, A against B':'12-month cohort revenue';
+    chart.setAttribute('aria-label',compare?'Line chart of monthly revenue over 12 months for scenarios A and B.':'Stacked chart of monthly revenue over 12 months by monthly cohort.');
+  }
+
+  /* ---------- bottleneck UI ---------- */
+  var bnOut=document.getElementById('bnout'),bnList=document.getElementById('bnlist'),bnBtn=document.getElementById('bnbtn');
+  function renderBottleneck(){
+    if(!bnOn){bnRes=null;bnList.innerHTML='';bnOut.textContent='Tests a 10% improvement at each stage, one at a time, and shows which one adds the most profit over 12 months.';return;}
+    bnRes=bottleneck(S[cur]);
+    var top=bnRes[0],tag=compare?' (scenario '+cur+')':'';
+    var tops=bnRes.filter(function(r){return r.top;});
+    function lift(r){return r.g===4?'monthly churn '+r.before.toFixed(1)+'% to '+r.after.toFixed(1)+'%':GATES[r.g]+' '+r.before.toFixed(r.before<10?1:0)+'% to '+r.after.toFixed(r.after<10?2:1)+'%';}
+    if(top.gain<=0){bnOut.innerHTML='<strong>No stage adds profit'+tag+'</strong>At these settings a 10% lift does not move 12-month profit.';}
+    else if(tops.length===1){
+      bnOut.innerHTML='<strong>'+GATES[top.g]+tag+': +'+eur(top.gain)+' over 12 months</strong>'+lift(top)+'. This is the stage where a 10% improvement adds the most profit.';
+    }else{
+      var lk=tops.slice().sort(function(x,y){return x.rate-y.rate;})[0];
+      bnOut.innerHTML='<strong>'+tops.length+' stages tie at +'+eur(top.gain)+tag+'</strong>In a funnel where each stage multiplies the next, a 10% lift to any of '+tops.map(function(r){return GATES[r.g];}).join(', ')+' is worth the same. Start with the leakiest, '+GATES[lk.g]+' ('+(lk.rate*100).toFixed(lk.rate<0.1?1:0)+'% pass), or whichever is cheapest to move. The rest cannot match it over 12 months.';
+    }
+    var mx=Math.max.apply(null,bnRes.map(function(r){return Math.max(r.gain,0);}))||1;
+    bnList.innerHTML=bnRes.map(function(r,i){return '<li class="'+(r.top?'top':'')+'"><span>'+GATES[r.g]+'</span><div class="bar"><span style="width:'+Math.max(0,r.gain/mx*100).toFixed(1)+'%"></span></div><span class="n">'+(r.gain>=0?'+':'')+eur(r.gain)+'</span></li>';}).join('');
+  }
+  bnBtn.addEventListener('click',function(){bnOn=!bnOn;bnBtn.classList.toggle('on',bnOn);bnBtn.setAttribute('aria-pressed',bnOn);bnBtn.textContent=bnOn?'Hide bottleneck':'Find the bottleneck';renderBottleneck();});
+
+  /* ---------- refresh ---------- */
+  var rebuildT=null,urlT=null;
+  function refresh(fromInput){
+    var mA=model(S.A),mB=compare?model(S.B):null,mc=cur==='A'?mA:(mB||model(S.B));
+    renderStats(mA,mB);
+    var v=verdictFor(mA,compare?'A':'');
+    if(compare)v+='<br>'+verdictFor(mB,'B');
+    verdictEl.innerHTML=v;
+    drawChart(mA,mB);
+    if(bnOn)renderBottleneck();
+    board.setModel(cur==='B'&&S.B?model(S.B):mA,S[cur]);
+    clearTimeout(urlT);urlT=setTimeout(writeURL,300);
+    if(fromInput){clearTimeout(rebuildT);rebuildT=setTimeout(function(){board.rebuild();},160);}
+  }
+
+  /* ---------- presets / compare / tabs ---------- */
+  document.getElementById('presets').addEventListener('click',function(e){
+    var b=e.target.closest('[data-preset]');if(!b)return;
+    S[cur]=clone(PRESETS[b.getAttribute('data-preset')]);syncInputs();board.rebuildNow();refresh(false);
+  });
+  var cmpBtn=document.getElementById('cmpbtn'),tabs=document.getElementById('tabs');
+  function setCompare(on){
+    compare=on;cmpBtn.classList.toggle('on',on);cmpBtn.setAttribute('aria-pressed',on);
+    document.getElementById('app').classList.toggle('cmp',on);
+    if(on&&!S.B){S.B=clone(S.A);S.B.cvr=Math.min(25,+(S.A.cvr*1.4).toFixed(1));}
+    if(!on)cur='A';
+    setTab(cur);
+  }
+  function setTab(t){
+    cur=t;
+    Array.prototype.forEach.call(tabs.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-sc')===t);});
+    syncInputs();board.rebuildNow();refresh(false);
+  }
+  cmpBtn.addEventListener('click',function(){setCompare(!compare);});
+  tabs.addEventListener('click',function(e){var b=e.target.closest('[data-sc]');if(b)setTab(b.getAttribute('data-sc'));});
+
+  /* ---------- share link ---------- */
+  var statusEl=document.getElementById('status');
+  function enc(p){return KEYS.map(function(k){return p[k];}).join(',');}
+  function dec(s){if(!s)return null;var a=s.split(','),p={};if(a.length!==KEYS.length)return null;KEYS.forEach(function(k,i){p[k]=parseFloat(a[i]);});return clampP(p);}
+  function shareURL(){
+    var q='?a='+enc(S.A);
+    if(compare&&S.B)q+='&b='+enc(S.B)+'&c=1';
+    return location.origin+location.pathname+q;
+  }
+  function writeURL(){try{history.replaceState(null,'',shareURL().replace(location.origin,''));}catch(e){}}
+  document.getElementById('share').addEventListener('click',function(){
+    var u=shareURL();writeURL();
+    function done(m){statusEl.textContent=m;setTimeout(function(){statusEl.textContent='';},2400);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){done('Link copied');},function(){done('Copy the address bar');});}
+    else{done('Copy the address bar');}
+  });
+  (function readURL(){
+    try{
+      var q=new URLSearchParams(location.search),a=dec(q.get('a')),b=dec(q.get('b'));
+      if(a)S.A=a;
+      if(b){S.B=b;}
+      if(q.get('c')==='1'&&b){compare=true;cmpBtn.classList.add('on');cmpBtn.setAttribute('aria-pressed','true');document.getElementById('app').classList.add('cmp');}
+    }catch(e){}
+  })();
+
+  /* ---------- physics board ---------- */
+  var board=(function(){
+    var canvas=document.getElementById('board'),ctx=canvas.getContext('2d');
+    var W=360,H=636,BH=106,CAP=160,BR=4.2;
+    var M=Matter,Engine=M.Engine,Bodies=M.Bodies,Body=M.Body,Composite=M.Composite;
+    var engine=Engine.create({gravity:{x:0,y:1,scale:0.0012}});
+    var statics=[],balls=[],pegs=[],gateRate=[0,0,0,0,0],model_=null,params_=null;
+    var entered=[0,0,0,0,0],passed=[0,0,0,0,0];
+    var paused=false,raf=0,last=0,spawnAcc=0,pulse=0;
+    var COL=['#a9a39a','#c4d49a','#9ddf8f','#6fe38f','#3FE07A','#F4A93D'];
+    var WTS=[0.3,0.2,0.17,0.15,0.11,0.07],CUM=[];(function(){var s=0;WTS.forEach(function(w){s+=w;CUM.push(s);});})();
+    function bandW(i){return 340-i*28;}
+    function pickStage(){var r=Math.random();for(var i=0;i<6;i++)if(r<=CUM[i])return i;return 5;}
+
+    function build(){
+      Composite.clear(engine.world,false);statics=[];pegs=[];balls=[];entered=[0,0,0,0,0];passed=[0,0,0,0,0];
+      var cxm=W/2;
+      for(var i=0;i<6;i++){
+        var w=bandW(i),top=i*BH,bot=top+BH;
+        [-1,1].forEach(function(sg){
+          var wall=Bodies.rectangle(cxm+sg*(w/2+3),top+BH/2,6,BH,{isStatic:true,friction:0});
+          statics.push(wall);
+        });
+        // pegs
+        var p=i<5?gateRate[i]:0.9,pr=2.4+(1-p)*4.2;
+        var pp=[[-0.26,24],[0.26,24],[-0.42,44],[0,44],[0.42,44]];
+        pp.forEach(function(q){
+          var peg=Bodies.circle(cxm+q[0]*w,top+q[1],pr,{isStatic:true,restitution:0.5,friction:0});
+          peg.sk_r=pr;pegs.push(peg);statics.push(peg);
+        });
+        if(i<5){
+          var gap=14+p*(w-44),yTop=bot-38,dy=26;
+          [-1,1].forEach(function(sg){
+            var ox=cxm+sg*w/2,oy=yTop,ix=cxm+sg*gap/2,iy=yTop+dy;
+            var len=Math.hypot(ix-ox,iy-oy),ang=Math.atan2(iy-oy,ix-ox);
+            var sh=Bodies.rectangle((ox+ix)/2,(oy+iy)/2,len,5,{isStatic:true,angle:ang,friction:0.005});
+            sh.sk_shelf=i;statics.push(sh);
+          });
+        }
+      }
+      Composite.add(engine.world,statics);
+    }
+    function addBall(stage){
+      if(balls.length>=CAP)return;
+      var w=bandW(stage)-24,x=W/2+(Math.random()-0.5)*w,y=stage*BH+10;
+      var b=Bodies.circle(x,y,BR,{restitution:0.45,friction:0.01,frictionAir:0.008,collisionFilter:{group:-1}});
+      b.sk={stage:stage,fate:'pass',lost:0,alpha:1,born:performance.now()};
+      decide(b);
+      Body.setVelocity(b,{x:(Math.random()-0.5)*1.2,y:0.5});
+      Composite.add(engine.world,b);balls.push(b);
+    }
+    function decide(b){var s=b.sk.stage;if(s<5){entered[s]++;b.sk.fate=Math.random()<gateRate[s]?'pass':'fail';}else b.sk.fate='term';}
+    function removeBall(b){Composite.remove(engine.world,b);var i=balls.indexOf(b);if(i>=0)balls.splice(i,1);}
+
+    function step(dt){
+      spawnAcc+=dt/1000*9;
+      while(spawnAcc>=1){spawnAcc-=1;addBall(pickStage());}
+      Engine.update(engine,Math.min(dt,33));
+      var now=performance.now();
+      for(var i=balls.length-1;i>=0;i--){
+        var b=balls[i],k=b.sk,y=b.position.y,s=k.stage;
+        if(k.lost){k.alpha-=dt/650;if(k.alpha<=0){removeBall(b);}continue;}
+        if(s<5){
+          if(y>(s+1)*BH-6){passed[s]++;k.stage=s+1;decide(b);}
+          else if(k.fate==='fail'&&y>s*BH+52){
+            k.lost=1;b.collisionFilter.mask=0;
+            var dir=b.position.x<W/2?-1:1;Body.setVelocity(b,{x:dir*2.6,y:1.5});
+          }
+        }else if(y>H+16){removeBall(b);continue;}
+        if(now-k.born>45000||b.position.x<-20||b.position.x>W+20){removeBall(b);}
+      }
+    }
+
+    function draw(){
+      var dpr=window.devicePixelRatio||1,cw=canvas.clientWidth;
+      if(!cw)return;
+      var tw=Math.round(cw*dpr),th=Math.round(cw*H/W*dpr);
+      if(canvas.width!==tw||canvas.height!==th){canvas.width=tw;canvas.height=th;}
+      ctx.setTransform(tw/W,0,0,th/H,0,0);ctx.clearRect(0,0,W,H);
+      var bnSet=bnOn&&bnRes&&bnRes[0].gain>0?bnRes.filter(function(r){return r.top;}).map(function(r){return r.g;}):[];
+      function isBn(i){return bnSet.indexOf(i)>=0;}
+      // bands
+      for(var i=0;i<6;i++){
+        var w=bandW(i),x0=(W-w)/2,top=i*BH;
+        ctx.fillStyle=i%2?'rgba(245,240,232,0.025)':'rgba(245,240,232,0.05)';ctx.fillRect(x0,top,w,BH);
+        if(isBn(i)){ctx.strokeStyle='rgba(63,224,122,'+(0.55+0.45*Math.sin(pulse))+')';ctx.lineWidth=2;ctx.strokeRect(x0+1,top+1,w-2,BH-2);}
+        ctx.fillStyle='rgba(245,240,232,0.9)';ctx.font='600 11px monospace';ctx.textBaseline='top';ctx.textAlign='left';
+        ctx.fillText(STAGES[i].toUpperCase(),x0+8,top+7);
+        ctx.fillStyle='rgba(245,240,232,0.62)';ctx.font='10px monospace';
+        ctx.fillText(model_?compact(model_.counts[i])+(i===5?' / mo kept':' / mo'):'',x0+8,top+21);
+        if(i<5){
+          ctx.textAlign='right';ctx.fillStyle=isBn(i)?'#3FE07A':'rgba(245,240,232,0.85)';ctx.font='600 11px monospace';
+          var r=gateRate[i]*100;ctx.fillText((r<10?r.toFixed(1):r.toFixed(0))+'% pass',x0+w-8,top+7);
+          if(entered[i]>=25){ctx.fillStyle='rgba(245,240,232,0.5)';ctx.font='10px monospace';ctx.fillText('seen '+(passed[i]/entered[i]*100).toFixed(1)+'%',x0+w-8,top+21);}
+          ctx.textAlign='left';
+        }
+      }
+      bnSet.forEach(function(g){ctx.fillStyle='#3FE07A';ctx.font='600 10px monospace';ctx.textAlign='center';ctx.fillText(bnSet.length>1?'EQUAL LIFT':'BOTTLENECK',W/2,g*BH+62);});
+      // statics
+      ctx.lineWidth=1;
+      statics.forEach(function(b){
+        if(b.sk_r){ctx.fillStyle='rgba(245,240,232,0.55)';ctx.beginPath();ctx.arc(b.position.x,b.position.y,b.sk_r,0,7);ctx.fill();return;}
+        var v=b.vertices;ctx.beginPath();ctx.moveTo(v[0].x,v[0].y);for(var j=1;j<v.length;j++)ctx.lineTo(v[j].x,v[j].y);ctx.closePath();
+        ctx.fillStyle=(b.sk_shelf!==undefined&&isBn(b.sk_shelf))?'#3FE07A':'rgba(245,240,232,0.7)';ctx.fill();
+      });
+      // balls
+      for(var n=0;n<balls.length;n++){
+        var bb=balls[n],kk=bb.sk;
+        ctx.globalAlpha=Math.max(0,kk.alpha);
+        ctx.fillStyle=kk.lost?'#E5483B':COL[kk.stage];
+        ctx.beginPath();ctx.arc(bb.position.x,bb.position.y,BR,0,7);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    }
+
+    function frame(now){
+      raf=requestAnimationFrame(frame);
+      var dt=now-last;last=now;if(dt>100)dt=16;
+      pulse+=dt/180;
+      if(!paused)step(dt);
+      draw();
+    }
+    function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame);}}
+    function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});
+
+    var pauseBtn=document.getElementById('pause');
+    pauseBtn.addEventListener('click',function(){paused=!paused;pauseBtn.textContent=paused?'Resume':'Pause';pauseBtn.classList.toggle('on',paused);});
+    document.getElementById('reset').addEventListener('click',function(){build();});
+
+    return {
+      setModel:function(m,p){model_=m;params_=p;gateRate=rates(p);},
+      rebuild:function(){build();},
+      rebuildNow:function(){clearTimeout(rebuildT);build();},
+      start:start,
+      simulate:function(ms){for(var t=0;t<ms;t+=16)step(16);},
+      count:function(){return balls.length;},
+      stats:function(){return {entered:entered.slice(),passed:passed.slice()};}
+    };
+  })();
+  window.__fp={board:board};
+
+  /* ---------- init ---------- */
+  var resizeT=null;
+  window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(function(){drawChart(model(S.A),compare?model(S.B):null);},120);});
+  syncInputs();
+  board.setModel(model(S[cur]),S[cur]);
+  board.rebuildNow();
+  refresh(false);
+  board.start();
+})();
+</script>
+<script src="../js/consent.js" defer></script>
+<script src="../js/analytics.js" defer></script>
+</body>
+</html>
