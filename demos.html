@@ -101,7 +101,7 @@ try{if(localStorage.getItem('sk_consent')==='denied'&&!localStorage.getItem('sk_
     /* tile backgrounds */
     /* demo thumbnails — real preview image + dark scrim so the tile text stays readable */
     .demo-tile-bg.bg-agora, .demo-tile-bg.bg-hands, .demo-tile-bg.bg-balls,
-    .demo-tile-bg.bg-roas, .demo-tile-bg.bg-poster, .demo-tile-bg.bg-audio, .demo-tile-bg.bg-cortex, .demo-tile-bg.bg-melt, .demo-tile-bg.bg-ad-autopsy, .demo-tile-bg.bg-shadow, .demo-tile-bg.bg-hire, .demo-tile-bg.bg-positioning {
+    .demo-tile-bg.bg-roas, .demo-tile-bg.bg-poster, .demo-tile-bg.bg-audio, .demo-tile-bg.bg-cortex, .demo-tile-bg.bg-melt, .demo-tile-bg.bg-ad-autopsy, .demo-tile-bg.bg-shadow, .demo-tile-bg.bg-hire, .demo-tile-bg.bg-positioning, .demo-tile-bg.bg-lp-grader {
       position: absolute !important; inset: 0 !important; height: auto !important;
       background-size: cover !important; background-position: center top !important; background-repeat: no-repeat !important;
     }
@@ -113,6 +113,7 @@ try{if(localStorage.getItem('sk_consent')==='denied'&&!localStorage.getItem('sk_
     .demo-tile-bg.bg-hands  { background-image: url('assets/images/DEMOS/hands.jpg') !important; }
     .demo-tile-bg.bg-balls  { background-image: url('assets/images/DEMOS/balls.jpg') !important; }
     .demo-tile-bg.bg-ad-autopsy { background-image: url('assets/images/DEMOS/ad-autopsy.jpg') !important; }
+    .demo-tile-bg.bg-lp-grader { background-image: url('assets/images/DEMOS/lp-grader.jpg') !important; }
     .demo-tile-bg.bg-roas   { background-image: url('assets/images/DEMOS/roas.jpg') !important; }
     .demo-tile-bg.bg-positioning { background-image: url('assets/images/DEMOS/positioning.jpg') !important; }
     .demo-tile-bg.bg-poster { background-image: url('assets/images/DEMOS/poster.jpg') !important; }
@@ -211,6 +212,25 @@ try{if(localStorage.getItem('sk_consent')==='denied'&&!localStorage.getItem('sk_
               <span class="demo-tile-tag">Creative QA</span>
             </div>
             <div class="demo-tile-cta">Launch Ad Autopsy →</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="/lp-grader" class="demo-tile" data-cat="marketing">
+        <div class="demo-tile-bg bg-lp-grader"></div>
+        <div class="demo-tile-content">
+          <div>
+            <div class="demo-tile-num">New · Marketing Tool</div>
+            <h2 class="demo-tile-title" style="margin: 14px 0 0;">Landing Page<br><span style="color: rgba(245,240,232,0.6); font-size: 0.42em; letter-spacing: 0.18em;">GRADER</span></h2>
+          </div>
+          <div class="demo-tile-meta">
+            <p class="demo-tile-desc">Enter a URL and paste your hero copy. Get Google PageSpeed scores and Core Web Vitals in plain marketing language, a message score for clarity, proof, CTA and filler, a 5-second test, one overall grade and a PDF of fixes. The sample runs without a network call.</p>
+            <div class="demo-tile-tags">
+              <span class="demo-tile-tag">CRO</span>
+              <span class="demo-tile-tag">Core Web Vitals</span>
+              <span class="demo-tile-tag">Messaging</span>
+            </div>
+            <div class="demo-tile-cta">Launch Landing Page Grader →</div>
           </div>
         </div>
       </a>
