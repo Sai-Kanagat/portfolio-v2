@@ -99,9 +99,8 @@ try{var c=localStorage.getItem('sk_consent_v2');if(c==='granted'){gtag('consent'
   .legend{font-size:.62rem;color:var(--dim);margin-top:8px;line-height:1.6}
   .fivewrap{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;align-items:start}
   @media(max-width:760px){.fivewrap{grid-template-columns:1fr}}
-  .hero5{position:relative;border:1px solid var(--line);border-radius:12px;background:#17171a;padding:22px 20px 26px;min-height:300px;overflow:hidden}
-  .hero5 .brand{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
-  .hero5 .hh{font-family:var(--font-display,sans-serif);font-weight:900;font-size:clamp(20px,5vw,28px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;overflow-wrap:anywhere}
+  .hero5{position:relative;border:1px solid var(--line);border-radius:12px;background:#17171a;padding:44px 20px 26px;min-height:300px;overflow:hidden}
+    .hero5 .hh{font-family:var(--font-display,sans-serif);font-weight:900;font-size:clamp(20px,5vw,28px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;overflow-wrap:anywhere}
   .hero5 .hs{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:15px;line-height:1.45;color:rgba(245,240,232,.8);margin:0 0 20px;overflow-wrap:anywhere}
   .hero5 .hc{display:inline-block;background:var(--accent);color:#0b0b0d;font-weight:700;font-size:.8rem;padding:11px 18px;border-radius:999px;max-width:100%;overflow-wrap:anywhere}
   .hero5 .cover{position:absolute;inset:0;background:#0e0e10;display:grid;place-items:center;text-align:center;padding:20px;font-size:.78rem;line-height:1.6}
@@ -171,6 +170,7 @@ try{var c=localStorage.getItem('sk_consent_v2');if(c==='granted'){gtag('consent'
       <button type="button" id="sampleBtn">See a sample result</button>
       <button type="button" id="clearBtn">Clear</button>
     </div>
+    <p class="hint">The message scorer reads English only. Copy in another language gets meaningless scores, so grade the speed side only in that case.</p>
     <div class="status" id="formStatus" role="status" aria-live="polite"></div>
   </form>
 
@@ -201,8 +201,7 @@ try{var c=localStorage.getItem('sk_consent_v2');if(c==='granted'){gtag('consent'
       <div class="fivewrap">
         <div>
           <div class="hero5" id="hero5">
-            <div class="brand">Your hero, above the fold</div>
-            <h3 class="hh" id="h5h"></h3>
+                        <h3 class="hh" id="h5h"></h3>
             <p class="hs" id="h5s"></p>
             <span class="hc" id="h5c"></span>
             <div class="cover" id="h5cover"></div>
@@ -223,7 +222,7 @@ try{var c=localStorage.getItem('sk_consent_v2');if(c==='granted'){gtag('consent'
     </section>
   </div>
 
-  <p class="foot">How it works: the speed side is Google PageSpeed Insights v5 (Lighthouse, mobile strategy), called straight from your browser with no key, so Google's shared quota can run out. When it does, the message grade still works and you can retry in a minute. The message side is a rules-based read using word lists, simple counts and a Flesch-Kincaid reading grade. It cannot judge truth, taste or fit with your audience, and it does not replace testing with real traffic. Overall grade is half message, half PageSpeed (performance 60%, SEO 14%, accessibility 14%, best practices 12%). The sample uses a made-up brand and canned data.</p>
+  <p class="foot">How it works: the speed side is Google PageSpeed Insights v5 (Lighthouse, mobile strategy), called straight from your browser with no key, so it shares one public quota that Google can exhaust for the whole day. When that happens the message grade still works and the page links you to Google's own PageSpeed site. The message side is a rules-based read using word lists, simple counts and a Flesch-Kincaid reading grade. It reads English only. It cannot judge truth, taste or fit with your audience, and it does not replace testing with real traffic. Overall grade is half message, half PageSpeed (performance 60%, SEO 14%, accessibility 14%, best practices 12%). The sample uses a made-up brand and canned data.</p>
 </div>
 
 <script>
@@ -238,21 +237,21 @@ function cls(s){return s>=70?'pass':s>=50?'warnc':'fail';}
 function fmtS(ms){return ms>=1000?(ms/1000).toFixed(1)+' s':Math.round(ms)+' ms';}
 
 /* ================= sample (fictional brand, canned data) ================= */
-var SAMPLE_URL='https://tidemark.example/freelancers';
+var SAMPLE_URL='https://pebblebill.example/freelancers';
 var SAMPLE_MSG={
   h:'Invoicing that gets you paid in 7 days',
-  s:'Tidemark is the invoicing app for freelancers and small studios. Send, track and chase every payment in one place.',
+  s:'Pebblebill is the invoicing app for freelancers and small studios. Send, track and chase every payment in one place.',
   c:'Learn more',
-  p:'Chasing late payments eats your week. Tidemark is a seamless platform with a robust dashboard and a comprehensive view of every invoice.\n\nSend a branded invoice in under 2 minutes, add a payment link, and let Tidemark send polite reminders on days 3 and 7 so you never write the awkward email again.\n\nTrusted by 1,200 freelancers across 14 countries.\n\nPlans start at EUR 9 per month. 14-day free trial, no card needed.'
+  p:'Chasing late payments eats your week. Pebblebill is a seamless platform with a robust dashboard and a comprehensive view of every invoice.\n\nSend a branded invoice in under 2 minutes, add a payment link, and let Pebblebill send polite reminders on days 3 and 7 so you never write the awkward email again.\n\nTrusted by 1,200 freelancers across 14 countries.\n\nPlans start at EUR 9 per month. 14-day free trial, no card needed.'
 };
 function mkA(id,title,score,mode,num,disp,sav){var a={id:id,title:title,score:score,scoreDisplayMode:mode||'numeric'};if(num!=null)a.numericValue=num;if(disp)a.displayValue=disp;if(sav)a.details={overallSavingsMs:sav};return a;}
 function shotSvg(){
   var s='<svg xmlns="http://www.w3.org/2000/svg" width="412" height="823" viewBox="0 0 412 823"><rect width="412" height="823" fill="#f3efe6"/>'
-  +'<rect width="412" height="56" fill="#16324f"/><text x="20" y="35" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#fff">Tidemark</text>'
+  +'<rect width="412" height="56" fill="#16324f"/><text x="20" y="35" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#fff">Pebblebill</text>'
   +'<text x="330" y="35" font-family="Arial,sans-serif" font-size="13" fill="#9db4cc">Menu</text>'
   +'<text x="20" y="130" font-family="Arial,sans-serif" font-weight="800" font-size="32" fill="#16324f">Invoicing that gets</text>'
   +'<text x="20" y="168" font-family="Arial,sans-serif" font-weight="800" font-size="32" fill="#16324f">you paid in 7 days</text>'
-  +'<text x="20" y="210" font-family="Arial,sans-serif" font-size="15" fill="#4a5d70">Tidemark is the invoicing app for</text>'
+  +'<text x="20" y="210" font-family="Arial,sans-serif" font-size="15" fill="#4a5d70">Pebblebill is the invoicing app for</text>'
   +'<text x="20" y="232" font-family="Arial,sans-serif" font-size="15" fill="#4a5d70">freelancers and small studios.</text>'
   +'<rect x="20" y="262" width="132" height="44" rx="6" fill="#c9d3dd"/><text x="40" y="290" font-family="Arial,sans-serif" font-size="15" fill="#5b6b7b">Learn more</text>'
   +'<rect x="20" y="340" width="372" height="260" rx="10" fill="#dfe6ec"/><rect x="40" y="366" width="200" height="14" rx="3" fill="#c3cfda"/><rect x="40" y="394" width="332" height="40" rx="4" fill="#fff"/><rect x="40" y="444" width="332" height="40" rx="4" fill="#fff"/><rect x="40" y="494" width="332" height="40" rx="4" fill="#fff"/>'
@@ -284,7 +283,7 @@ function buildSamplePsi(){
   ].forEach(function(a){A[a.id]=a;});
   function refs(list){return list.map(function(r){return {id:r[0],weight:r[1]};});}
   return {
-    id:'https://tidemark.example/freelancers',
+    id:'https://pebblebill.example/freelancers',
     loadingExperience:{overall_category:'AVERAGE',metrics:{
       LARGEST_CONTENTFUL_PAINT_MS:{percentile:3900,category:'AVERAGE'},
       INTERACTION_TO_NEXT_PAINT:{percentile:260,category:'AVERAGE'},
@@ -358,6 +357,10 @@ var PLAIN={
  'no-vulnerable-libraries':['The page uses libraries with known security holes','A trust and compliance risk.','Update the libraries.'],
  'charset':['Text encoding is not declared','Special characters can render as junk.','Add a UTF-8 charset meta tag.']
 };
+['cache-insight:uses-long-cache-ttl','cls-culprits-insight:cumulative-layout-shift','font-display-insight:font-display','image-delivery-insight:uses-optimized-images','lcp-discovery-insight:prioritize-lcp-image','legacy-javascript-insight:legacy-javascript','render-blocking-insight:render-blocking-resources','third-parties-insight:third-party-summary','dom-size-insight:dom-size','document-latency-insight:server-response-time','duplicated-javascript-insight:duplicated-javascript','lcp-breakdown-insight:largest-contentful-paint','forced-reflow-insight:mainthread-work-breakdown'].forEach(function(x){var a=x.split(':');PLAIN[a[0]]=PLAIN[a[1]];});
+PLAIN['network-dependency-tree-insight']=['Resources load in a long chain','Each file waits for the previous one before it starts, so the hero appears late.','Preload key resources and cut chains of scripts that load other scripts.'];
+PLAIN['bf-cache']=['The back button reloads the page from scratch','Visitors who bounce to a result and come back wait again, and returning from a checkout step feels slow.','Remove the blockers listed in the Lighthouse back/forward cache report.'];
+PLAIN['viewport-insight']=PLAIN['viewport'];
 var AREA={performance:'Speed',seo:'Search',accessibility:'Accessibility','best-practices':'Trust'};
 function plainFor(id,a,cat){
   var p=PLAIN[id];
@@ -371,6 +374,7 @@ function plainFor(id,a,cat){
 }
 
 /* ================= PSI parsing ================= */
+var MODES=['numeric','binary','metricSavings'];
 var CAT_KEYS=['performance','seo','accessibility','best-practices'];
 var PSI_W={performance:.6,seo:.14,accessibility:.14,'best-practices':.12};
 function parsePsi(j){
@@ -388,19 +392,22 @@ function parsePsi(j){
   var fails=[];
   CAT_KEYS.forEach(function(k){
     if(!C[k])return;var refs=C[k].auditRefs||[],sumW=0;
-    refs.forEach(function(r){var a=A[r.id];if(r.weight>0&&a&&a.score!=null&&(a.scoreDisplayMode==='numeric'||a.scoreDisplayMode==='binary'))sumW+=r.weight;});
+    refs.forEach(function(r){var a=A[r.id];if(r.weight>0&&a&&a.score!=null&&MODES.indexOf(a.scoreDisplayMode)>=0)sumW+=r.weight;});
     refs.forEach(function(r){var a=A[r.id];if(!a||a.score==null)return;
-      if(a.scoreDisplayMode!=='numeric'&&a.scoreDisplayMode!=='binary')return;
+      if(MODES.indexOf(a.scoreDisplayMode)<0||r.group==='hidden')return;
       if(a.score>=0.9)return;
       var loss=0;
       if(r.weight>0&&sumW)loss=r.weight/sumW*(1-a.score)*100;
-      else if(k==='performance'){var sv=a.details&&a.details.overallSavingsMs||0;loss=sv>0?Math.min(25,sv/4000*25):2;}
+      else if(k==='performance'){
+        var ms=a.metricSavings||{},sv=Math.max(a.details&&a.details.overallSavingsMs||0,ms.FCP||0,ms.LCP||0,ms.INP||0,(ms.TBT||0)*0.5);
+        loss=sv>0?Math.min(25,sv/4000*25):(ms.CLS>0?Math.min(20,ms.CLS*50):1.5);}
       else loss=(1-a.score)*3;
       if(loss<=0)return;
       var pl=plainFor(r.id,a,k);
       fails.push({id:r.id,cat:k,score:a.score,disp:a.displayValue||'',loss:loss,head:pl.head,why:pl.why,dev:pl.dev,title:a.title||r.id});
     });
   });
+  var best={};fails.forEach(function(f){if(!best[f.head]||best[f.head].loss<f.loss)best[f.head]=f;});fails=Object.keys(best).map(function(h){return best[h];});
   var tw=0,ts=0;CAT_KEYS.forEach(function(k){if(sc[k]!=null){tw+=PSI_W[k];ts+=sc[k]*PSI_W[k];}});
   return {scores:sc,composite:tw?ts/tw:null,m:m,field:field,shot:shot,fails:fails,url:L.finalDisplayedUrl||L.finalUrl||j.id||''};
 }
@@ -486,10 +493,10 @@ function dSpecific(m){
   var proper=0,seen={};
   sentences(all).forEach(function(st){var w=st.split(/\s+/);for(var i=1;i<w.length;i++){var x=w[i].replace(/[^A-Za-z]/g,'');if(x.length>2&&/^[A-Z][a-z]+$/.test(x)&&!seen[x]){seen[x]=1;proper++;}}});
   var heroNum=cnt(/\d/g,h)>0;
-  var vague=cnt(VAGUE_RE(),all);
+  var vagueHits=all.match(VAGUE_RE())||[],vague=vagueHits.length,vu=[];vagueHits.forEach(function(x){x=x.toLowerCase();if(vu.indexOf(x)<0)vu.push(x);});
   var sc=15+22*Math.min(units+syms,3)+6*Math.min(other,2)+5*Math.min(proper,3)+(heroNum?10:0)-7*Math.min(vague,4);
   sc=clamp(Math.round(sc),0,100);
-  var bits=[];if(units+syms)bits.push((units+syms)+' numbers with units or prices');if(heroNum)bits.push('a number sits in the hero');if(proper)bits.push(proper+' named thing'+(proper>1?'s':''));if(vague)bits.push(vague+' vague claim'+(vague>1?'s':'')+' ("best", "powerful", "easy")');
+  var bits=[];if(units+syms)bits.push((units+syms)+(units+syms>1?' numbers':' number')+' with units or prices');if(heroNum)bits.push('a number sits in the hero');if(proper)bits.push(proper+' named thing'+(proper>1?'s':''));if(vague)bits.push(vague+' vague claim'+(vague>1?'s':'')+' ("'+vu.slice(0,3).join('", "')+'")');
   return {key:'specific',label:'Specificity',w:.14,score:sc,note:bits.length?ucFirst(bits.join(', '))+'.':'No numbers, timeframes, prices or named things found.',
     tipHead:'Swap vague claims for numbers and timeframes',tip:'Put a figure in the hero: how fast, how much, how many, by when. "Paid in 7 days" beats "get paid faster". Replace words like "best", "easy" or "powerful" with proof of the same thing.'};
 }
@@ -592,7 +599,7 @@ function barHtml(v,color){return '<div class="bar"><i style="width:'+clamp(v,0,1
 function subRow(label,v,note){return '<div class="sub"><div class="sub-h"><span>'+esc(label)+'</span><b class="'+cls(v)+'">'+(v==null?'n/a':v)+'</b></div>'+(v==null?'':barHtml(v))+(note?'<p>'+esc(note)+'</p>':'')+'</div>';}
 function renderBanner(){
   var h='';
-  if(S.sample)h+='<div class="banner"><b>Sample result, fictional brand.</b> "Tidemark" and every number on this page are made up and canned, so no network call was made. The message grade is a heuristic read, not a prediction. Clear the form to grade a real page.</div>';
+  if(S.sample)h+='<div class="banner"><b>Sample result, fictional brand.</b> "Pebblebill" and every number on this page are made up and canned, so no network call was made. The message grade is a heuristic read, not a prediction. Clear the form to grade a real page.</div>';
   $('banner').innerHTML=h;
 }
 function renderShot(){
@@ -676,10 +683,12 @@ function runFive(){
   t5timer=setInterval(function(){var p=(Date.now()-t0)/5000;bar.style.width=clamp(p*100,0,100)+'%';
     if(p>=1){clearInterval(t5timer);cv.classList.remove('hide');cv.innerHTML='<div>Time. What was it, who was it for, what do you do next?</div>';$('t5').disabled=false;$('t5').textContent='Run it again';showFiveResult();}},50);
 }
+function fiveStates(){var D={};S.msg.dims.forEach(function(d){D[d.key]=d;});var m=S.msg.m,cl=D.clarity,ct=D.cta;
+  return {what:cl.what&&cl.score>=60?'y':cl.what?'p':'n',who:cl.who?'y':cl.whoWeak?'p':'n',next:!m.c.trim()?'n':ct.score>=55?'y':'p'};}
 function showFiveResult(){
   var D={};S.msg.dims.forEach(function(d){D[d.key]=d;});var m=S.msg.m,cl=D.clarity,ct=D.cta;
   function q(label,state,ev){var c=state==='y'?'pass':state==='p'?'warnc':'fail',t=state==='y'?'Yes':state==='p'?'Partly':'No';return '<div class="q"><b class="'+c+'">'+esc(label)+': '+t+'</b><span class="ev">'+esc(ev)+'</span></div>';}
-  var whatS=cl.what&&cl.score>=60?'y':cl.what?'p':'n',whoS=cl.who?'y':cl.whoWeak?'p':'n',nextS=!m.c.trim()?'n':ct.score>=55?'y':'p';
+  var F=fiveStates(),whatS=F.what,whoS=F.who,nextS=F.next;
   var W=heroWords(m),budget=20,total=W.length,cutI=Math.min(budget,total),read=W.slice(0,cutI).join(' '),lost=W.slice(cutI).join(' ');
   var h=q('What is it?',whatS,whatS==='y'?'The hero states what it is.':whatS==='p'?'There is a hint of what it does but no concrete name for the thing.':'A stranger cannot tell what is being offered.')
    +q('Who is it for?',whoS,whoS==='y'?'The audience is named.':whoS==='p'?'It says "you" without ever saying who you are.':'No audience is named.')
@@ -698,6 +707,7 @@ function renderFixes(){
     all.innerHTML='<details><summary>All '+S.psi.fails.length+' failing checks from Google, with technical names</summary><table><thead><tr><th>Area</th><th>In plain words</th><th>Lighthouse check</th></tr></thead><tbody>'+rows+'</tbody></table></details>';}
   else all.innerHTML='';
 }
+function refreshPsi(){renderBanner();renderShot();renderScore();renderSpeed();renderFixes();}
 function renderAll(){
   $('results').classList.remove('hidden');
   renderBanner();renderShot();renderScore();renderSpeed();renderMsg();renderFive();renderFixes();
@@ -719,15 +729,15 @@ function run(){
   var url=normUrl($('url').value),m=readMsg();
   if(url===false){fstatus('That URL does not look right. Try something like https://yourbrand.com/landing',true);$('url').focus();return;}
   if(!url&&!m.h){fstatus('Enter a URL, a headline, or both.',true);return;}
-  fstatus('');var my=++runId;if(ctrl){try{ctrl.abort();}catch(e){}}
+  fstatus('');var my=++runId;if(ctrl){try{ctrl.abort();}catch(e){}}stopTick();$('go').disabled=false;
   S.msg=m.h?analyzeMsg(m):null;S.psi=null;S.psiErr=null;S.sample=false;S.url=url;
   if(url){$('url').value=url;}
-  var demo=url&&/\.example(?::\d+)?\//.test(url+'/');
+  var demo=false;try{demo=!!url&&/\.example$/i.test(new URL(url).hostname);}catch(e){}
   if(!url){S.psiState='idle';renderAll();scrollRes();return;}
   if(demo){S.sample=true;S.psi=parsePsi(buildSamplePsi());S.psiState='ok';renderAll();scrollRes();return;}
   S.psiState='loading';renderAll();startTick();scrollRes();$('go').disabled=true;
   fetchPsi(url).then(function(j){if(my!==runId)return;S.psi=parsePsi(j);S.psiState='ok';}).catch(function(e){if(my!==runId)return;if(e&&e.kind==='cancel'){S.psiErr={kind:'cancelled'};}else S.psiErr=(e&&e.kind)?e:{kind:'other',message:(e&&e.message)||''};S.psiState='error';})
-  .then(function(){if(my!==runId)return;stopTick();$('go').disabled=false;renderAll();});
+  .then(function(){if(my!==runId)return;stopTick();$('go').disabled=false;refreshPsi();});
 }
 function scrollRes(){var r=$('results');if(r.scrollIntoView&&!window.__noscroll)r.scrollIntoView({behavior:'smooth',block:'start'});}
 function loadSample(){
@@ -755,7 +765,7 @@ function exportPdf(){
     doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(20);doc.text('Landing Page Grader report',M,y);
     doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(110);
     var sub='saikanagat.com/lp-grader   '+new Date().toISOString().slice(0,10)+'   '+(S.sample?'SAMPLE, fictional brand, canned data':ascii(S.url||'message only'));
-    doc.text(sub,M,y+16);doc.text('Message scoring is a heuristic read. Speed data is Google PageSpeed Insights lab data (mobile).',M,y+29);y+=52;
+    doc.text(sub,M,y+16);doc.text('Message scoring is a heuristic read.'+(S.psi?' Speed data is Google PageSpeed Insights lab data (mobile).':''),M,y+29);y+=52;
     var gx=M,top=y,L=letter(C.overall),gc=C.overall>=70?[63,180,100]:C.overall>=50?[230,160,50]:[220,70,60];
     doc.setTextColor(gc[0],gc[1],gc[2]);doc.setFont('helvetica','bold');doc.setFontSize(64);doc.text(L,gx,y+50);
     doc.setTextColor(20);doc.setFontSize(18);doc.text(C.overall+' / 100',gx+(L.length>1?100:78),y+50);
@@ -776,11 +786,11 @@ function exportPdf(){
       head('Message scorecard');S.msg.dims.forEach(function(d){para(d.label+': '+d.score+'/100',10,'bold',30);para(d.note,9,'normal',90);y+=3;});
       head('5-second test');var m=S.msg.m,Wd=heroWords(m);para('A fast reader covers about 20 words in 5 seconds. Your hero is '+Wd.length+' words.',9.5);
       para('Read: '+Wd.slice(0,20).join(' ')+(Wd.length>20?'  | cut-off |  '+Wd.slice(20).join(' '):''),9.5,'normal',60);
-      var cl=S.msg.dims[0];para('What is it: '+(cl.what?'yes':'no')+'.  Who is it for: '+(cl.who?'yes':cl.whoWeak?'partly':'no')+'.  What next: '+(!m.c?'no CTA':S.msg.dims[3].score>=55?'yes':'vague')+'.',9.5);}
+      var F=fiveStates(),YN={y:'yes',p:'partly',n:'no'};para('What is it: '+YN[F.what]+'.  Who is it for: '+YN[F.who]+'.  What do I do next: '+YN[F.next]+'.',9.5);}
     head('Fixes, in priority order');
     C.fixes.slice(0,10).forEach(function(f,i){var p=Math.max(1,Math.round(f.pts));ensure(50);para((i+1)+'. '+f.head+'   [+'+p+' pts, '+f.area+']',10.5,'bold',20);para(f.why+(f.body?' '+f.body:''),9,'normal',70);if(f.dev)para('For your developer: '+f.dev,8.5,'normal',110);y+=5;});
     if(!C.fixes.length)para('Nothing urgent. Test against a bolder variant anyway.',10);
-    var pages=doc.getNumberOfPages();for(var p=1;p<=pages;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(120);doc.text('Generated in the browser. Heuristic message scoring plus Google PageSpeed Insights lab data. Not a conversion forecast.   Page '+p+' of '+pages,M,822);}
+    var pages=doc.getNumberOfPages();for(var p=1;p<=pages;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(120);doc.text('Generated in the browser. Heuristic scoring'+(S.psi?' plus Google PageSpeed Insights lab data':'')+'. Not a conversion forecast.   Page '+p+' of '+pages,M,822);}
     doc.save('landing-page-grader-report.pdf');
   });
 }
