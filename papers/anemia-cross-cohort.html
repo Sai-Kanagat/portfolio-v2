@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" data-page-type="paper">
 <head>
-  <!-- Consent Mode v2 default — denied inside EEA/UK/Switzerland (GDPR), granted elsewhere -->
+  <!-- Consent Mode v2 default - denied inside EEA/UK/Switzerland (GDPR), granted elsewhere -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-// Default: granted everywhere (for non-EEA traffic — recruiters in US/India/etc)
+// Default: granted everywhere (for non-EEA traffic - recruiters in US/India/etc)
 gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted','functionality_storage':'granted','security_storage':'granted','wait_for_update':500});
 // Override: denied for EEA, UK, Switzerland (legally required until user accepts)
 gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],'wait_for_update':500});
@@ -29,14 +29,54 @@ try{if(localStorage.getItem('sk_consent')==='denied'&&!localStorage.getItem('sk_
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/brand-overlay.css" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz@1,6..72&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    .pdf-embed { width: 100%; height: 90vh; border: 1px solid var(--line, #ddd); border-radius: 4px; margin: 24px 0; }
-    .paper-meta-grid { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 24px 0; font-size: 0.95rem; }
-    .paper-meta-grid dt { font-weight: 600; color: var(--muted, #666); }
-    .paper-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
-    .paper-actions a { display: inline-block; padding: 10px 18px; border: 1px solid currentColor; border-radius: 999px; text-decoration: none; font-weight: 500; }
-      .paper-fig { width:100%; height:auto; margin:16px 0 4px; border:1px solid var(--line,#ddd); border-radius:4px; }
-    .paper-fig-cap { font-size:0.9rem; color:var(--muted,#666); margin-bottom:24px; }
+    .px { --ink: oklch(0.18 0.01 265); --paper: oklch(0.985 0.004 90); --acc: oklch(0.42 0.21 265); --mute: oklch(0.48 0.01 265); --rule: oklch(0.86 0.005 265);
+      background: var(--paper); color: var(--ink); font-family: 'Bricolage Grotesque', system-ui, sans-serif; padding: 0 16px; }
+    @media (prefers-color-scheme: dark) { .px { --ink: oklch(0.94 0.005 90); --paper: oklch(0.17 0.01 265); --acc: oklch(0.72 0.15 265); --mute: oklch(0.7 0.01 265); --rule: oklch(0.32 0.01 265); } .px figure img { background:#fff; } }
+    .px-wrap { max-width: 1120px; margin: 0 auto; }
+    .px-hero { padding: 120px 0 48px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: end; border-bottom: 1px solid var(--ink); }
+    .px-hero h1 { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: .95; font-weight: 800; letter-spacing: -.03em; margin: 0; }
+    .px-hero h1 em { font-family: 'Newsreader', serif; font-weight: 400; color: var(--acc); }
+    .px-hero p { font-size: 1.1rem; line-height: 1.5; margin: 0 0 20px; }
+    .px-meta { font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: var(--mute); line-height: 1.9; }
+    .px-meta a, .px a { color: var(--acc); }
+    .px-btns { display: flex; gap: 0; margin-top: 20px; }
+    .px-btns a { font-family: 'IBM Plex Mono', monospace; font-size: .85rem; padding: 12px 18px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
+    .px-btns a:first-child { background: var(--ink); color: var(--paper); }
+    .px-btns a + a { border-left: 0; }
+    .px-nums { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; border-bottom: 1px solid var(--ink); }
+    .px-nums div { padding: 28px 20px 28px 0; }
+    .px-nums div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+    .px-nums b { display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.02em; }
+    .px-nums div:first-child b { color: var(--acc); font-size: clamp(2.4rem, 6vw, 4.4rem); }
+    .px-nums span { font-size: .9rem; color: var(--mute); }
+    .px-toc { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); font-family: 'IBM Plex Mono', monospace; font-size: .8rem; }
+    .px-toc a { text-decoration: none; }
+    .px-sec { display: grid; grid-template-columns: 80px 1fr; gap: 24px; padding: 64px 0; border-bottom: 1px solid var(--rule); }
+    .px-n { font-family: 'IBM Plex Mono', monospace; font-size: .9rem; color: var(--acc); padding-top: 10px; }
+    .px-sec h2 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; margin: 0 0 16px; max-width: 22ch; }
+    .px-sec p { font-size: 1.05rem; line-height: 1.6; max-width: 62ch; margin: 0 0 14px; }
+    .px-split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: start; }
+    .px figure { margin: 28px 0 0; }
+    .px figure img { width: 100%; height: auto; display: block; border-top: 1px solid var(--ink); padding-top: 12px; }
+    .px figcaption { font-family: 'IBM Plex Mono', monospace; font-size: .78rem; color: var(--mute); margin-top: 10px; line-height: 1.6; }
+    .px-stat { font-family: 'IBM Plex Mono', monospace; font-size: .95rem; border-top: 1px solid var(--ink); }
+    .px-stat div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .px-stat dd { margin: 0; font-weight: 500; }
+    .px-stat dt { color: var(--mute); }
+    .px-quote { font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; max-width: 30ch; margin: 0 0 20px; }
+    .pdf-embed { width: 100%; height: 90vh; border: 1px solid var(--ink); margin-top: 24px; }
+    @media (max-width: 760px) {
+      .px-hero, .px-split { grid-template-columns: 1fr; gap: 24px; }
+      .px-hero { padding-top: 96px; }
+      .px-nums { grid-template-columns: 1fr 1fr; }
+      .px-nums div:first-child { grid-column: 1 / -1; }
+      .px-nums div + div { border-left: 0; padding-left: 0; }
+      .px-sec { grid-template-columns: 1fr; gap: 8px; padding: 44px 0; }
+      .pdf-embed { height: 70vh; }
+    }
   </style>
 </head>
 <body>
@@ -48,49 +88,168 @@ try{if(localStorage.getItem('sk_consent')==='denied'&&!localStorage.getItem('sk_
     <a href="../blog.html" class="active" data-track="nav.blog">Blog</a><a href="../about.html" data-track="nav.about">About</a><a href="../demos.html" data-track="nav.demos">Demos</a>
     <a href="../contact.html" data-track="nav.contact">Contact</a>
   </div>
-  <div class="nav-tag">Available — EU &amp; Remote</div>
+  <div class="nav-tag">Available, EU &amp; Remote</div>
   <button class="nav-hamburger" id="hamburger" aria-label="Menu" data-track="nav.menu"><span></span><span></span><span></span></button>
 </nav>
 
-<main id="main" class="page" role="main">
-  <header class="post-hero">
-    <div class="post-meta"><span class="post-tag">Research</span><span>Nov 2026</span><span>Preprint</span></div>
-    <h1 class="post-title reveal">Anaemia from<br><span style="color: var(--accent);">a phone photo</span></h1>
-    <p class="post-subtitle">Smartphone conjunctiva anaemia screening across two cohorts: ranking transfers, calibration and clinical utility do not</p>
-  </header>
-  <article class="post-body" data-zone="article">
-    <dl class="paper-meta-grid">
-      <dt>Author</dt><dd>Sai Prathyaksh Kanagat (<a href="https://orcid.org/0009-0004-2952-5262" target="_blank" rel="noopener">ORCID</a>)</dd>
-      <dt>Affiliation</dt><dd>University of Bologna</dd>
-      <dt>Status</dt><dd>Preprint, November 2026</dd>
-      <dt>Code and results</dt><dd><a href="https://github.com/Sai-Kanagat/anemia-xd" target="_blank" rel="noopener" data-track="article.github">github.com/Sai-Kanagat/anemia-xd</a></dd>
-      <dt>License</dt><dd>Code MIT, results CC BY 4.0</dd>
-    </dl>
-    <div class="paper-actions">
-      <a href="anemia-cross-cohort.pdf" download data-track="article.anemia-pdf">Download PDF</a>
-      <a href="https://github.com/Sai-Kanagat/anemia-xd" target="_blank" rel="noopener" data-track="article.anemia-code">Code on GitHub</a>
+<main id="main" class="px" role="main">
+ <div class="px-wrap">
+  <header class="px-hero">
+    <div>
+      <h1>Anaemia from a phone photo. <em>What survives the move?</em></h1>
     </div>
+    <div>
+      <p>A conjunctiva-photo anaemia model kept its ranking when moved between Italy and India. Its probabilities and its clinical usefulness did not.</p>
+      <div class="px-meta">
+        Sai Prathyaksh Kanagat (<a href="https://orcid.org/0009-0004-2952-5262" target="_blank" rel="noopener" data-track="article.orcid">ORCID</a>)<br>
+        University of Bologna, preprint, November 2026<br>
+        Code MIT, results CC BY 4.0
+      </div>
+      <div class="px-btns">
+        <a href="anemia-cross-cohort.pdf" download data-track="article.anemia-pdf">Download PDF</a>
+        <a href="https://github.com/Sai-Kanagat/anemia-xd" target="_blank" rel="noopener" data-track="article.anemia-code">Code on GitHub</a>
+      </div>
+    </div>
+  </header>
 
-    <h2>The short version</h2>
-    <p>A model that reads anaemia from a photo of the inner eyelid can keep its ranking when it moves to a new population while its probabilities, and its usefulness for referral, fall apart. Trained in Italy and used in India, it missed 46 of 67 anaemic people at the threshold set in Italy, and it did worse than simply referring everyone.</p>
+  <section class="px-nums" aria-label="Key numbers" data-section="px-nums" data-zone="px-nums">
+    <div><b>46 of 67</b><span>anaemic people in India missed at the threshold set in Italy</span></div>
+    <div><b>0.17</b><span>calibration slope, Italy to India</span></div>
+    <div><b>+0.20</b><span>AUROC inflation from duplicate images</span></div>
+    <div><b>214</b><span>adults, two countries, one capture rig</span></div>
+  </section>
 
-    <h2>Abstract</h2>
-    <p><strong>Background.</strong> Photographs of the palpebral conjunctiva taken with a smartphone have been proposed as a needle-free anaemia screen. Published models are almost always evaluated in the cohort that produced them, and calibration after a change of population is rarely reported.</p>
-    <p><strong>Methods.</strong> We reanalysed the public Eyes-defy-anemia dataset: 214 adults photographed with a single capture rig in Italy (n = 120, prevalence 19.2%) and India (n = 94, prevalence 71.3%). A logistic model on conjunctival colour features was trained in one cohort, thresholded there at sensitivity 0.90, and tested once in the other.</p>
-    <p><strong>Results.</strong> Transferred AUROC was 0.629 (95% CI 0.489 to 0.758) from Italy to India and 0.887 (0.776 to 0.971) from India to Italy. Calibration slope was 1.06 from India to Italy and 0.17 from Italy to India. Label-free prevalence correction lowered expected calibration error from 0.33 to 0.06 from India to Italy but did nothing in the other direction, and the photograph added no measurable discrimination over age and sex under transfer.</p>
-    <p><strong>Conclusions.</strong> Transfer studies of conjunctiva screening should report calibration and decision curves, not AUROC alone.</p>
+  <nav class="px-toc" aria-label="Sections" data-zone="subnav">
+    <a href="#data" data-track="article.toc-data">01 Data</a>
+    <a href="#ranking" data-track="article.toc-ranking">02 Ranking</a>
+    <a href="#calibration" data-track="article.toc-calibration">03 Calibration</a>
+    <a href="#utility" data-track="article.toc-utility">04 Clinical utility</a>
+    <a href="#practice" data-track="article.toc-practice">05 Validation practice</a>
+    <a href="#integrity" data-track="article.toc-integrity">06 Data integrity</a>
+    <a href="#paper" data-track="article.toc-paper">07 Full paper</a>
+  </nav>
 
-    <h2>Figures</h2>
-    <img class="paper-fig" src="anemia-figs/fig2_transfer.jpg" alt="Within-cohort versus transferred discrimination in both directions" loading="lazy" />
-    <p class="paper-fig-cap">Discrimination within each cohort and after transfer.</p>
-    <img class="paper-fig" src="anemia-figs/fig3_calibration.jpg" alt="Calibration curves after transfer, before and after label-free prevalence correction" loading="lazy" />
-    <p class="paper-fig-cap">Calibration after transfer, with and without label-free prevalence correction.</p>
-    <img class="paper-fig" src="anemia-figs/fig4_utility.jpg" alt="Decision curves comparing the model with refer-all and refer-none" loading="lazy" />
-    <p class="paper-fig-cap">Net benefit against referring everyone or no one.</p>
+  <section class="px-sec" id="data" data-zone="data">
+    <div class="px-n">01</div>
+    <div>
+      <h2>Two cohorts, same hardware, very different patients</h2>
+      <div class="px-split">
+        <div>
+          <p>The public Eyes-defy-anemia dataset photographed 214 adults with one capture rig. That removes the camera as an excuse: whatever breaks under transfer is the population, not the phone.</p>
+          <p>India sits much closer to the WHO cut-off and has almost four times the prevalence. A model trained on one cohort meets a very different base rate in the other.</p>
+        </div>
+        <dl class="px-stat">
+          <div><dt>Italy</dt><dd>n = 120, 19.2% anaemic</dd></div>
+          <div><dt>India</dt><dd>n = 94, 71.3% anaemic</dd></div>
+          <div><dt>Within 1 g/dL of cut-off</dt><dd>25% vs 35%</dd></div>
+          <div><dt>Threshold rule</dt><dd>sensitivity 0.90, set at source</dd></div>
+        </dl>
+      </div>
+      <figure>
+        <img src="anemia-figs/fig1_cohorts.jpg" alt="Haemoglobin distributions, distance to cut-off, and anaemia prevalence in the Italian and Indian cohorts" loading="lazy" />
+        <figcaption>Fig. 1. Haemoglobin by cohort (a), distance from each subject's own WHO cut-off (b), and prevalence, 19% in Italy against 71% in India (c).</figcaption>
+      </figure>
+      <figure>
+        <img src="anemia-figs/figS1_participant_flow.jpg" alt="Participant flow from the source dataset to the analysed cohorts" loading="lazy" />
+        <figcaption>Fig. S1. Participant flow from the deposited dataset to the analysed cohorts.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <h2>Read the paper</h2>
-    <embed class="pdf-embed" src="anemia-cross-cohort.pdf" type="application/pdf" />
-  </article>
+  <section class="px-sec" id="ranking" data-zone="ranking">
+    <div class="px-n">02</div>
+    <div>
+      <h2>Ranking largely survived the move</h2>
+      <div class="px-split">
+        <p>A logistic model on conjunctival colour features was trained in one cohort and tested once in the other. Moving from India to Italy it still separated anaemic from non-anaemic people well. From Italy to India the interval reaches down to chance.</p>
+        <dl class="px-stat">
+          <div><dt>India to Italy AUROC</dt><dd>0.887 (0.776 to 0.971)</dd></div>
+          <div><dt>Italy to India AUROC</dt><dd>0.629 (0.489 to 0.758)</dd></div>
+          <div><dt>Photo over age and sex</dt><dd>no measurable gain</dd></div>
+        </dl>
+      </div>
+      <figure>
+        <img src="anemia-figs/fig2_transfer.jpg" alt="Within-cohort versus transferred discrimination in both directions" loading="lazy" />
+        <figcaption>Fig. 2. Discrimination within each cohort and after transfer, in both directions.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="px-sec" id="calibration" data-zone="calibration">
+    <div class="px-n">03</div>
+    <div>
+      <h2>Probabilities did not</h2>
+      <div class="px-split">
+        <div>
+          <p>A calibration slope of 1 means the risks mean what they say. From Italy to India it fell to 0.17: the model's probabilities were close to uninformative in the new population.</p>
+          <p>Label-free prevalence correction repaired calibration only where discrimination was already good. It cut expected calibration error from 0.33 to 0.06 from India to Italy, and did nothing in the other direction.</p>
+        </div>
+        <dl class="px-stat">
+          <div><dt>Slope, India to Italy</dt><dd>1.06</dd></div>
+          <div><dt>Slope, Italy to India</dt><dd>0.17</dd></div>
+          <div><dt>ECE after correction</dt><dd>0.33 to 0.06</dd></div>
+        </dl>
+      </div>
+      <figure>
+        <img src="anemia-figs/fig3_calibration.jpg" alt="Calibration curves after transfer, before and after label-free prevalence correction" loading="lazy" />
+        <figcaption>Fig. 3. Calibration after transfer, with and without label-free prevalence correction.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="px-sec" id="utility" data-zone="utility">
+    <div class="px-n">04</div>
+    <div>
+      <h2>Worse than referring everyone</h2>
+      <p class="px-quote">Trained in Italy and used in India, it missed 46 of 67 anaemic people.</p>
+      <p>At the threshold chosen in Italy for 90% sensitivity, the model became a poor screen in India. Decision curves show that in the higher-burden direction it gave less net benefit than the simplest policy available: refer every patient.</p>
+      <figure>
+        <img src="anemia-figs/fig4_utility.jpg" alt="Decision curves comparing the model with refer-all and refer-none" loading="lazy" />
+        <figcaption>Fig. 4. Net benefit of the transferred model against referring everyone or no one.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="px-sec" id="practice" data-zone="practice">
+    <div class="px-n">05</div>
+    <div>
+      <h2>Small choices, large swings</h2>
+      <div class="px-split">
+        <p>Two silent pipeline choices moved results more than most modelling decisions. Duplicate images in a public Ghana dataset inflated AUROC by 0.20. A plausible foreground-masking rule raised the within-cohort score and removed up to 0.24 AUROC under transfer. Site also stayed almost perfectly predictable from the images, whatever normalisation was applied.</p>
+        <dl class="px-stat">
+          <div><dt>Duplicate split vs clean</dt><dd>0.893 vs 0.691</dd></div>
+          <div><dt>Masking error cost</dt><dd>up to 0.24 AUROC</dd></div>
+          <div><dt>Site predictability</dt><dd>AUROC near 1.0</dd></div>
+        </dl>
+      </div>
+      <figure>
+        <img src="anemia-figs/fig5_validation_practice.jpg" alt="Duplicate inflation, masking cost and site predictability" loading="lazy" />
+        <figcaption>Fig. 5. Duplicate images inflate AUROC (a), a masking choice costs up to 0.24 AUROC under transfer (b), and site remains predictable after normalisation (c).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="px-sec" id="integrity" data-zone="integrity">
+    <div class="px-n">06</div>
+    <div>
+      <h2>Every near-duplicate, checked by eye</h2>
+      <p>Pairs flagged by perceptual hashing and embedding similarity were reviewed manually, alongside their segmentation masks, before any model was trained. The review is published so others can audit it.</p>
+      <figure>
+        <img src="anemia-figs/figS2_duplicate_review.jpg" alt="Flagged near-duplicate image pairs with their conjunctiva masks" loading="lazy" />
+        <figcaption>Fig. S2. Flagged image pairs (left) with their conjunctiva masks (right), with haemoglobin, sex and age for each subject.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="px-sec" id="paper" data-zone="paper">
+    <div class="px-n">07</div>
+    <div>
+      <h2>Read the full paper</h2>
+      <p>Transfer studies of conjunctiva screening should report calibration and decision curves, not AUROC alone. Every number in the paper is reproducible from <a href="https://github.com/Sai-Kanagat/anemia-xd" target="_blank" rel="noopener" data-track="article.github">the open repository</a>, on CPU, with fixed seeds.</p>
+      <embed class="pdf-embed" src="anemia-cross-cohort.pdf" type="application/pdf" />
+    </div>
+  </section>
+ </div>
 </main>
 
 <footer class="footer" data-zone="footer">
