@@ -36,9 +36,17 @@
     });
   }
 
+  // Markup string -> same markup with every bad tag and attribute removed. Never decodes entities to text.
+  function cleanHTML(str) {
+    const doc = new DOMParser().parseFromString('<body>' + str, 'text/html');
+    clean(doc.body);
+    return doc.body.innerHTML;
+  }
+
   // Raw GrapesJS project JSON, cleaned before loadProjectData ever sees it.
   function sanitizeProjectData(data) {
     const walk = node => {
+      if (typeof node === 'string') return cleanHTML(node);
       if (!node || typeof node !== 'object') return node;
       if (Array.isArray(node)) return node.map(walk).filter(Boolean);
       const tag = String(node.tagName || node.type || '').toLowerCase();
@@ -47,15 +55,12 @@
       if (node.attributes && typeof node.attributes === 'object') {
         Object.keys(node.attributes).forEach(k => { if (badAttr(k, node.attributes[k])) delete node.attributes[k]; });
       }
-      if (typeof node.content === 'string' && /<|&/.test(node.content)) {
-        const tmp = document.createElement('template');
-        tmp.innerHTML = node.content;
-        node.content = tmp.content.textContent;
-      }
+      if (typeof node.content === 'string' && /[<&]/.test(node.content)) node.content = cleanHTML(node.content);
       if (node.components) node.components = walk(node.components);
       return node;
     };
     (data.pages || []).forEach(p => (p.frames || []).forEach(f => { f.component = walk(f.component); }));
+    if (Array.isArray(data.symbols)) data.symbols = walk(data.symbols);
     if (Array.isArray(data.styles)) data.styles = data.styles.filter(s => !SCHEME.test(JSON.stringify(s).toLowerCase()));
     return data;
   }
