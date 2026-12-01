@@ -13,9 +13,24 @@
   function extract(doc) {
     let css = '';
     doc.querySelectorAll('style').forEach(s => { css += s.textContent + '\n'; s.remove(); });
-    doc.querySelectorAll('script, helmet, link, meta, title').forEach(el => el.remove());
+    doc.querySelectorAll('script, helmet, link, meta, title, iframe, frame, object, embed, base, noscript').forEach(el => el.remove());
     const host = doc.querySelector('x-dc') || doc.body;
+    clean(host);
+    css = css.replace(/<\/style/gi, '');
     return { root: host, css };
+  }
+
+  // Wireframes are layout only: no handlers, no script URLs, no form posts.
+  const URL_ATTRS = ['href', 'src', 'action', 'formaction', 'srcdoc', 'xlink:href', 'poster', 'data'];
+  function clean(root) {
+    root.querySelectorAll('*').forEach(el => {
+      Array.from(el.attributes).forEach(a => {
+        const n = a.name.toLowerCase();
+        const v = a.value.replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
+        if (n.startsWith('on') || n === 'srcdoc' || n === 'action' || n === 'formaction') el.removeAttribute(a.name);
+        else if (URL_ATTRS.includes(n) && (v.startsWith('javascript:') || v.startsWith('vbscript:') || v.startsWith('data:text/html'))) el.removeAttribute(a.name);
+      });
+    });
   }
 
   function expandImports(root, boards, seen) {
@@ -74,5 +89,5 @@
       });
   }
 
-  window.WFIngest = { ingestFiles };
+  window.WFIngest = { ingestFiles, URL_ATTRS };
 })();

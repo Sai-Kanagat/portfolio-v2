@@ -41,7 +41,28 @@
     canvas: { styles: ['wf-base.css'] },
     blockManager: { blocks },
     selectorManager: { componentFirst: true },
+    parser: { optionsHtml: { allowScripts: false, allowUnsafeAttr: false, allowUnsafeAttrValue: false } },
   });
+
+  // Strip handlers, script URLs and embed types from every page (used after project import).
+  const BAD_TYPES = ['script', 'iframe', 'object', 'embed', 'frame', 'base'];
+  function sanitizeProject() {
+    editor.Pages.getAll().forEach(pg => {
+      const walk = cmp => {
+        cmp.components().toArray().forEach(walk);
+        if (BAD_TYPES.includes(cmp.get('type')) || BAD_TYPES.includes(cmp.get('tagName'))) { cmp.remove(); return; }
+        const attrs = cmp.getAttributes();
+        Object.keys(attrs).forEach(k => {
+          const n = k.toLowerCase();
+          const v = String(attrs[k]).replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
+          if (n.startsWith('on') || n === 'srcdoc' || n === 'action' || n === 'formaction' ||
+            (WFIngest.URL_ATTRS.includes(n) && /^(javascript:|vbscript:|data:text\/html)/.test(v))) cmp.removeAttributes(k);
+        });
+      };
+      walk(pg.getMainComponent());
+    });
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   // ---------- pages ----------
   function refreshPages() {
@@ -175,7 +196,7 @@
   $('export-html').addEventListener('click', async () => {
     const base = await fetch('wf-base.css').then(r => r.text());
     const p = editor.Pages.getSelected();
-    const doc = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>' + (p.getName() || 'Wireframe') + '</title>\n<style>\n' + base + '\n' + editor.getCss() + '\n</style>\n</head>\n<body>\n' + editor.getHtml() + '\n</body>\n</html>\n';
+    const doc = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>' + esc(p.getName() || 'Wireframe') + '</title>\n<style>\n' + (base + '\n' + editor.getCss()).replace(/<\/style/gi, '<\\/style') + '\n</style>\n</head>\n<body>\n' + editor.getHtml() + '\n</body>\n</html>\n';
     download(slug(p.getName()) + '.html', doc, 'text/html');
   });
   function importProject(text) {
@@ -184,6 +205,7 @@
     if (!data.pages) { alert('Not a Wireframe Studio project file (no pages).'); return; }
     if (!confirm('Replace the current project with this file?')) return;
     editor.loadProjectData(data);
+    sanitizeProject();
     refreshPages();
     editor.store();
     status('Project imported');

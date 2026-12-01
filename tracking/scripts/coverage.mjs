@@ -70,7 +70,7 @@ const statesFor = (p) => (mp[p] || {}).states || [];
 
 // ---------- static listener scan ----------
 const SCAN_SKIP = /^(tracking|functions|workers|tools|ops|dist|node_modules|_gtm|migrations|assets|\.wrangler)\/|(^|\/)test-[^/]*$/;
-const files = [...served].filter((f) => /\.(html|js)$/.test(f) && !SCAN_SKIP.test(f) && !/^(agency-os-|google[0-9a-f]+\.html)/.test(f)).sort();
+const files = [...served].filter((f) => /\.(html|js)$/.test(f) && !SCAN_SKIP.test(f) && !/^(agency-os-|wireframe-studio-|google[0-9a-f]+\.html)/.test(f)).sort();
 const RE = /addEventListener\(\s*['"](\w+)|\.(on(?:click|input|change|submit|key\w+|pointer\w+|drop|paste))\s*=|\s(on(?:click|input|change|submit|key\w+|pointer\w+|drop|paste))\s*=\s*["']|getUserMedia|\.requestPointerLock|clipboard\.writeText/g;
 const out = { pages: {}, listeners: {} };
 const sites = {};
