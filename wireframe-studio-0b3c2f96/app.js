@@ -45,19 +45,16 @@
   });
 
   // Strip handlers, script URLs and embed types from every page (used after project import).
-  const BAD_TYPES = ['script', 'iframe', 'object', 'embed', 'frame', 'base'];
+  // Defence in depth after load: same rules as ingest, applied to live components.
   function sanitizeProject() {
     editor.Pages.getAll().forEach(pg => {
       const walk = cmp => {
         cmp.components().toArray().forEach(walk);
-        if (BAD_TYPES.includes(cmp.get('type')) || BAD_TYPES.includes(cmp.get('tagName'))) { cmp.remove(); return; }
+        const tag = String(cmp.get('tagName') || cmp.get('type') || '').toLowerCase();
+        if (WFIngest.BAD_TAGS.includes(tag)) { cmp.remove(); return; }
+        cmp.set('script', '');
         const attrs = cmp.getAttributes();
-        Object.keys(attrs).forEach(k => {
-          const n = k.toLowerCase();
-          const v = String(attrs[k]).replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
-          if (n.startsWith('on') || n === 'srcdoc' || n === 'action' || n === 'formaction' ||
-            (WFIngest.URL_ATTRS.includes(n) && /^(javascript:|vbscript:|data:text\/html)/.test(v))) cmp.removeAttributes(k);
-        });
+        Object.keys(attrs).forEach(k => { if (WFIngest.badAttr(k, attrs[k])) cmp.removeAttributes(k); });
       };
       walk(pg.getMainComponent());
     });
@@ -204,7 +201,7 @@
     try { data = JSON.parse(text); } catch (e) { alert('Not a valid project file: ' + e.message); return; }
     if (!data.pages) { alert('Not a Wireframe Studio project file (no pages).'); return; }
     if (!confirm('Replace the current project with this file?')) return;
-    editor.loadProjectData(data);
+    editor.loadProjectData(WFIngest.sanitizeProjectData(data));
     sanitizeProject();
     refreshPages();
     editor.store();

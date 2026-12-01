@@ -13,7 +13,7 @@
   function extract(doc) {
     let css = '';
     doc.querySelectorAll('style').forEach(s => { css += s.textContent + '\n'; s.remove(); });
-    doc.querySelectorAll('script, helmet, link, meta, title, iframe, frame, object, embed, base, noscript').forEach(el => el.remove());
+    doc.querySelectorAll(BAD_SEL).forEach(el => el.remove());
     const host = doc.querySelector('x-dc') || doc.body;
     clean(host);
     css = css.replace(/<\/style/gi, '');
@@ -21,16 +21,43 @@
   }
 
   // Wireframes are layout only: no handlers, no script URLs, no form posts.
-  const URL_ATTRS = ['href', 'src', 'action', 'formaction', 'srcdoc', 'xlink:href', 'poster', 'data'];
+  const BAD_TAGS = ['script', 'helmet', 'link', 'meta', 'title', 'iframe', 'frame', 'object', 'embed', 'base', 'noscript', 'template', 'animate', 'set', 'animatemotion', 'animatetransform', 'foreignobject'];
+  const BAD_SEL = BAD_TAGS.join(', ');
+  const SCHEME = /(java|vb)script:|data:text\/html/;
+  function badAttr(name, value) {
+    const n = name.toLowerCase();
+    const v = String(value).replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
+    return n.startsWith('on') || n === 'srcdoc' || n === 'action' || n === 'formaction' || n === 'attributename' || SCHEME.test(v);
+  }
   function clean(root) {
+    root.querySelectorAll(BAD_SEL).forEach(el => el.remove());
     root.querySelectorAll('*').forEach(el => {
-      Array.from(el.attributes).forEach(a => {
-        const n = a.name.toLowerCase();
-        const v = a.value.replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
-        if (n.startsWith('on') || n === 'srcdoc' || n === 'action' || n === 'formaction') el.removeAttribute(a.name);
-        else if (URL_ATTRS.includes(n) && (v.startsWith('javascript:') || v.startsWith('vbscript:') || v.startsWith('data:text/html'))) el.removeAttribute(a.name);
-      });
+      Array.from(el.attributes).forEach(a => { if (badAttr(a.name, a.value)) el.removeAttribute(a.name); });
     });
+  }
+
+  // Raw GrapesJS project JSON, cleaned before loadProjectData ever sees it.
+  function sanitizeProjectData(data) {
+    const walk = node => {
+      if (!node || typeof node !== 'object') return node;
+      if (Array.isArray(node)) return node.map(walk).filter(Boolean);
+      const tag = String(node.tagName || node.type || '').toLowerCase();
+      if (BAD_TAGS.includes(tag)) return null;
+      delete node.script; delete node['script-props']; delete node['script-export'];
+      if (node.attributes && typeof node.attributes === 'object') {
+        Object.keys(node.attributes).forEach(k => { if (badAttr(k, node.attributes[k])) delete node.attributes[k]; });
+      }
+      if (typeof node.content === 'string' && /<|&/.test(node.content)) {
+        const tmp = document.createElement('template');
+        tmp.innerHTML = node.content;
+        node.content = tmp.content.textContent;
+      }
+      if (node.components) node.components = walk(node.components);
+      return node;
+    };
+    (data.pages || []).forEach(p => (p.frames || []).forEach(f => { f.component = walk(f.component); }));
+    if (Array.isArray(data.styles)) data.styles = data.styles.filter(s => !SCHEME.test(JSON.stringify(s).toLowerCase()));
+    return data;
   }
 
   function expandImports(root, boards, seen) {
@@ -89,5 +116,5 @@
       });
   }
 
-  window.WFIngest = { ingestFiles, URL_ATTRS };
+  window.WFIngest = { ingestFiles, sanitizeProjectData, badAttr, BAD_TAGS };
 })();
