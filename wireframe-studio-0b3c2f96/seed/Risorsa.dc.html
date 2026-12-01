@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Article wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#7A5618}
+.s{position:relative;box-sizing:border-box;border-bottom:1.5px dashed #2B2B2B;padding:72px 96px 56px;overflow:hidden}
+.tag{position:absolute;top:18px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;font-weight:500;color:#7A5618}
+.b{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box}
+.x{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px))}
+.l{border-top:1.5px solid #2B2B2B;height:0}
+.ls{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:15px;font-weight:500;color:#0E0E0E;text-decoration:none;box-sizing:border-box}
+.pri{border:3px solid #0E0E0E;font-weight:600}
+.h1{font-size:56px;line-height:1.06;font-weight:600;letter-spacing:-0.02em;margin:0}
+.h2{font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin:0}
+.h3{font-size:24px;line-height:1.25;font-weight:600;margin:0}
+.k{font-size:13px;line-height:18px;color:#2B2B2B}
+.p{display:flex;flex-direction:column;gap:14px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2888px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif">
+<dc-import name="Header" hint-size="1440px,88px"></dc-import>
+
+<section class="s" style="height: 520px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center">
+<div class="tag">01 ARTICLE HEADER · type, title, author engineer, read time</div>
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 22px">
+<span class="k">Resources / Guides</span>
+<h1 class="h1">[Article title on one practical simulation question]</h1>
+<div style="display: flex; gap: 14px; align-items: center"><div class="x" style="width: 48px; height: 48px; border-radius: 50%"></div><span class="k">Engineer name · e-FEM · 8 min read · Date</span></div>
+</div>
+<div class="x" style="grid-column: span 6; height: 360px"></div>
+</section>
+
+<section class="s" style="height: 1400px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px">
+<div class="tag">02 BODY · sticky table of contents, 720px reading column, inline CTA</div>
+<aside style="grid-column: span 3; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; font-size: 14px">
+<b>Contents</b><span>1. The problem</span><span>2. The setup</span><span>3. The result</span><span>4. What to do next</span>
+<div class="l" style="width: 100%; margin: 12px 0"></div>
+<span class="k">Share · LinkedIn · Copy link</span>
+</aside>
+<article style="grid-column: span 7; display: flex; flex-direction: column; gap: 32px; padding-top: 24px">
+<div class="p"><div class="l" style="width: 100%"></div><div class="l" style="width: 96%"></div><div class="l" style="width: 98%"></div><div class="l" style="width: 60%"></div></div>
+<h2 class="h3">1. The problem</h2>
+<div class="p"><div class="l" style="width: 100%"></div><div class="l" style="width: 94%"></div><div class="l" style="width: 97%"></div><div class="l" style="width: 80%"></div><div class="l" style="width: 40%"></div></div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div class="x" style="height: 320px"></div><figcaption class="k">Figure caption: what the contour shows</figcaption></figure>
+<h2 class="h3">2. The setup</h2>
+<div class="p"><div class="l" style="width: 100%"></div><div class="l" style="width: 92%"></div><div class="l" style="width: 70%"></div></div>
+<div class="b" style="padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px"><div class="ls" style="flex-grow: 1"><b>Try this on your own part</b><div class="l" style="width: 70%"></div></div><a class="btn pri" href="RevisioneCAD.dc.html">Send your CAD</a></div>
+<h2 class="h3">3. The result</h2>
+<div class="p"><div class="l" style="width: 100%"></div><div class="l" style="width: 96%"></div><div class="l" style="width: 88%"></div><div class="l" style="width: 50%"></div></div>
+</article>
+</section>
+
+<section class="s" style="height: 520px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">03 RELATED · three more from the library</div>
+<h2 class="h2">Keep reading.</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+<a href="Risorsa.dc.html" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none"><div class="x" style="height: 180px"></div><span class="k">GUIDE · 6 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 60%"></div></a>
+<a href="Risorsa.dc.html" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none"><div class="x" style="height: 180px"></div><span class="k">CASE · 5 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 60%"></div></a>
+<a href="Risorsa.dc.html" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none"><div class="x" style="height: 180px"></div><span class="k">WEBINAR · 40 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 60%"></div></a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="1440px,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2888}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

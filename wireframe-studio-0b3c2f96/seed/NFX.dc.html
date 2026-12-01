@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NFX wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#7A5618}
+.s{position:relative;box-sizing:border-box;border-bottom:1.5px dashed #2B2B2B;padding:72px 96px 56px;overflow:hidden}
+.tag{position:absolute;top:18px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;font-weight:500;color:#7A5618}
+.mo{display:inline-block;margin-left:8px;padding:0 8px;border:1.5px solid #B8893A;border-radius:999px}
+.b{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box}
+.x{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px))}
+.l{border-top:1.5px solid #2B2B2B;height:0}
+.ls{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:15px;font-weight:500;color:#0E0E0E;text-decoration:none;box-sizing:border-box}
+.pri{border:3px solid #0E0E0E;font-weight:600}
+.h1{font-size:76px;line-height:1.02;font-weight:600;letter-spacing:-0.02em;margin:0}
+.h2{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin:0}
+.h3{font-size:20px;line-height:1.25;font-weight:600;margin:0}
+.k{font-size:13px;line-height:18px;color:#2B2B2B}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2848px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif">
+<dc-import name="Header" hint-size="1440px,88px"></dc-import>
+
+<section class="s" style="height: 640px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center">
+<div class="tag">01 PRODUCT HERO · NFX STR and NFX CFD marks</div>
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 24px">
+<span class="k">Products / NFX</span>
+<div style="display: flex; gap: 12px"><div class="b" style="width: 120px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 13px">NFX STR</div><div class="b" style="width: 120px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 13px">NFX CFD</div></div>
+<h1 class="h1">midas NFX</h1>
+<div class="ls"><div class="l" style="width: 90%"></div><div class="l" style="width: 72%"></div></div>
+<div style="display: flex; gap: 16px"><a class="btn pri" href="Contatti.dc.html">Request a technical demo</a><a class="btn" href="ProvaGuidata.dc.html">Guided trial</a></div>
+</div>
+<div class="x" style="grid-column: span 6; height: 440px"></div>
+</section>
+
+<section class="s" style="height: 720px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">02 STAGE · product video + physics tabs<span class="mo">Motion: video loop, tab crossfade</span></div>
+<h2 class="h2">One environment for the whole analysis.</h2>
+<div style="display: flex; gap: 12px"><span class="btn pri" style="height: 44px">STR</span><span class="btn" style="height: 44px">CFD</span><span class="btn" style="height: 44px">Thermal</span><span class="btn" style="height: 44px">Coupled</span></div>
+<div class="x" style="height: 420px; position: relative"><span class="b" style="position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #EEECE8">▶</span></div>
+</section>
+
+<section class="s" style="height: 520px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">03 MODULES · solver families</div>
+<h2 class="h2">Analysis modules.</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div class="b" style="padding: 20px; height: 260px; display: flex; flex-direction: column; gap: 14px"><div class="x" style="height: 100px"></div><b>Structural</b><div class="l" style="width: 80%"></div><div class="l" style="width: 56%"></div></div>
+<div class="b" style="padding: 20px; height: 260px; display: flex; flex-direction: column; gap: 14px"><div class="x" style="height: 100px"></div><b>CFD</b><div class="l" style="width: 80%"></div><div class="l" style="width: 56%"></div></div>
+<div class="b" style="padding: 20px; height: 260px; display: flex; flex-direction: column; gap: 14px"><div class="x" style="height: 100px"></div><b>Thermal</b><div class="l" style="width: 80%"></div><div class="l" style="width: 56%"></div></div>
+<div class="b" style="padding: 20px; height: 260px; display: flex; flex-direction: column; gap: 14px"><div class="x" style="height: 100px"></div><b>Optimisation</b><div class="l" style="width: 80%"></div><div class="l" style="width: 56%"></div></div>
+</div>
+</section>
+
+<section class="s" style="height: 200px; display: flex; align-items: center; gap: 40px; padding-top: 64px">
+<div class="tag">04 CAD COMPATIBILITY · formats strip</div>
+<b style="width: 200px">Works with your CAD</b>
+<div class="x" style="width: 140px; height: 48px"></div><div class="x" style="width: 140px; height: 48px"></div><div class="x" style="width: 140px; height: 48px"></div><div class="x" style="width: 140px; height: 48px"></div><div class="x" style="width: 140px; height: 48px"></div>
+</section>
+
+<section class="s" style="height: 320px; display: flex; align-items: center; justify-content: space-between; gap: 48px">
+<div class="tag">05 CTA · technical demo request</div>
+<div class="ls" style="width: 640px"><h2 class="h2">Want a technical demo on your use case?</h2><div class="l" style="width: 70%"></div></div>
+<div style="display: flex; gap: 16px"><a class="btn pri" href="Contatti.dc.html">Request a demo</a><a class="btn" href="RevisioneCAD.dc.html">Send your CAD</a></div>
+</section>
+
+<dc-import name="Footer" hint-size="1440px,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2848}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

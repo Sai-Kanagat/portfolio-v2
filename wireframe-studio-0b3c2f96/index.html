@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wireframe Studio</title>
+<link rel="stylesheet" href="vendor/grapes.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Wireframe Studio</span>
+  <label class="field">Page
+    <select id="page-select" aria-label="Current page"></select>
+  </label>
+  <button type="button" id="page-add">New page</button>
+  <button type="button" id="page-rename">Rename</button>
+  <button type="button" id="page-delete">Delete</button>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="seg" role="group" aria-label="Device">
+    <button type="button" data-device="Desktop" class="on">Desktop</button>
+    <button type="button" data-device="Tablet">Tablet</button>
+    <button type="button" data-device="Mobile">Mobile</button>
+  </div>
+  <div class="seg" role="group" aria-label="Zoom">
+    <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+    <span id="zoom-val">100%</span>
+    <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" id="mode" aria-pressed="false" title="Flow: drag reorders and the page reflows. Free: place anywhere, snaps to edges and an 8px grid.">Mode: Flow</button>
+  <span class="grow"></span>
+  <button type="button" id="ingest">Ingest wireframe</button>
+  <button type="button" id="paste">Paste HTML</button>
+  <button type="button" id="export-html">Export HTML</button>
+  <button type="button" id="export-json">Export project</button>
+  <button type="button" id="import-json">Import project</button>
+  <button type="button" id="reset">Reset to Midas</button>
+  <span id="status" role="status" aria-live="polite"></span>
+  <input type="file" id="file-in" multiple accept=".html,.htm,.json" hidden>
+  <input type="file" id="json-in" accept=".json" hidden>
+</header>
+<div id="gjs"></div>
+<div id="drop" hidden><p>Drop .dc.html files (and canvas.json) to ingest them as pages</p></div>
+<script src="vendor/grapes.min.js"></script>
+<script src="ingest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

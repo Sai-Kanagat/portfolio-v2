@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guided trial wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#7A5618}
+.s{position:relative;box-sizing:border-box;border-bottom:1.5px dashed #2B2B2B;padding:72px 96px 56px;overflow:hidden}
+.tag{position:absolute;top:18px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;font-weight:500;color:#7A5618}
+.mo{display:inline-block;margin-left:8px;padding:0 8px;border:1.5px solid #B8893A;border-radius:999px}
+.b{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box}
+.l{border-top:1.5px solid #2B2B2B;height:0}
+.ls{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:15px;font-weight:500;color:#0E0E0E;text-decoration:none;box-sizing:border-box}
+.pri{border:3px solid #0E0E0E;font-weight:600}
+.h2{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin:0}
+.k{font-size:13px;line-height:18px;color:#2B2B2B}
+.st{display:flex;gap:12px;align-items:center;font-size:15px;padding:12px 0}
+.dot{width:28px;height:28px;border:1.5px solid #2B2B2B;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;box-sizing:border-box}
+.opt{height:120px;border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box;padding:20px;display:flex;flex-direction:column;justify-content:space-between;font-size:16px;font-weight:500}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1748px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif">
+<dc-import name="Header" hint-size="1440px,88px"></dc-import>
+
+<section class="s" style="height: 880px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px">
+<div class="tag">01 GUIDED TRIAL · six questions, one per screen, scores the lead<span class="mo">Motion: M mark animates per step, progress fills like a stress bar</span></div>
+<aside style="grid-column: span 3; display: flex; flex-direction: column; padding-top: 24px">
+<span class="k" style="margin-bottom: 12px">Step 1 of 6</span>
+<div class="st"><span class="dot" style="border-width: 3px">1</span><b>Role</b></div>
+<div class="st"><span class="dot">2</span>Sector</div>
+<div class="st"><span class="dot">3</span>CAD</div>
+<div class="st"><span class="dot">4</span>Goal</div>
+<div class="st"><span class="dot">5</span>Team</div>
+<div class="st"><span class="dot">6</span>Contact</div>
+</aside>
+<div style="grid-column: span 9; display: flex; flex-direction: column; gap: 32px; padding-top: 24px">
+<div class="b" style="height: 12px; border-radius: 999px; position: relative"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: 16%; border-right: 1.5px solid #2B2B2B"></div></div>
+<div class="b" style="width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 22px">M</div>
+<h2 class="h2">What's your role?</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div class="opt" style="border-width: 3px"><span>Design engineer</span><div class="l" style="width: 60%"></div></div>
+<div class="opt"><span>CAE analyst</span><div class="l" style="width: 60%"></div></div>
+<div class="opt"><span>Engineering manager</span><div class="l" style="width: 60%"></div></div>
+<div class="opt"><span>Owner</span><div class="l" style="width: 60%"></div></div>
+<div class="opt"><span>Student or research</span><div class="l" style="width: 60%"></div></div>
+<div class="opt"><span>Other</span><div class="l" style="width: 60%"></div></div>
+</div>
+<div style="display: flex; justify-content: space-between"><span class="btn">← Back</span><span class="btn pri">Next →</span></div>
+<span class="k">Step 6 "Where should we send your trial?": name, email, company, GDPR consent. Submit to Brevo + n8n.</span>
+</div>
+</section>
+
+<section class="s" style="height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center">
+<div class="tag">02 END STATE · confirmation, next step, no dead end</div>
+<div class="b" style="width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px">✓</div>
+<h2 class="h2">Perfect, you're all set.</h2>
+<div class="l" style="width: 440px"></div><div class="l" style="width: 320px"></div>
+<div style="display: flex; gap: 16px"><a class="btn pri" href="RevisioneCAD.dc.html">Send your CAD too</a><a class="btn" href="Risorse.dc.html">Read the guides</a></div>
+</section>
+
+<dc-import name="Footer" hint-size="1440px,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1748}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resources wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#7A5618}
+.s{position:relative;box-sizing:border-box;border-bottom:1.5px dashed #2B2B2B;padding:72px 96px 56px;overflow:hidden}
+.tag{position:absolute;top:18px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;font-weight:500;color:#7A5618}
+.b{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box}
+.x{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px))}
+.l{border-top:1.5px solid #2B2B2B;height:0}
+.ls{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:15px;font-weight:500;color:#0E0E0E;text-decoration:none;box-sizing:border-box}
+.pri{border:3px solid #0E0E0E;font-weight:600}
+.chip{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:14px}
+.h1{font-size:64px;line-height:1.04;font-weight:600;letter-spacing:-0.02em;margin:0}
+.h2{font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin:0}
+.k{font-size:13px;line-height:18px;color:#2B2B2B}
+.card{display:flex;flex-direction:column;gap:14px;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2628px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif">
+<dc-import name="Header" hint-size="1440px,88px"></dc-import>
+
+<section class="s" style="height: 380px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<div class="tag">01 INTRO · library promise + search</div>
+<span class="k">Support / Resources</span>
+<h1 class="h1" style="max-width: 1000px">Practical guides to designing with simulation.</h1>
+<label style="display: flex; align-items: center; gap: 12px; width: 520px; height: 52px; padding: 0 18px; border: 1.5px solid #2B2B2B; border-radius: 999px; box-sizing: border-box; font-size: 14px">Search<input type="search" style="flex-grow: 1; border: 0; background: transparent; height: 40px"></label>
+</section>
+
+<section class="s" style="height: 120px; padding-top: 48px; display: flex; gap: 12px; align-items: center">
+<div class="tag">02 FILTER · by format</div>
+<span class="chip" style="border-width: 3px">All</span><span class="chip">Guides</span><span class="chip">Case studies</span><span class="chip">Recorded webinars</span><span class="chip">Datasheets</span>
+</section>
+
+<section class="s" style="height: 480px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center">
+<div class="tag">03 FEATURED GUIDE · gated PDF option</div>
+<div class="x" style="grid-column: span 7; height: 340px"></div>
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 18px">
+<span class="k">GUIDE ·12 min</span>
+<div class="l" style="width: 96%; border-top-width: 2.5px"></div><div class="l" style="width: 72%; border-top-width: 2.5px"></div>
+<div class="l" style="width: 88%"></div><div class="l" style="width: 60%"></div>
+<div style="display: flex; gap: 12px"><a class="btn pri" href="Risorsa.dc.html">Read</a><span class="btn">Download PDF</span></div>
+</div>
+</section>
+
+<section class="s" style="height: 900px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; row-gap: 48px">
+<div class="tag">04 GRID · six per page, pagination</div>
+<a class="card" href="Risorsa.dc.html"><div class="x" style="height: 200px"></div><span class="k">GUIDE ·6 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div></a>
+<a class="card" href="Risorsa.dc.html"><div class="x" style="height: 200px"></div><span class="k">CASE ·5 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div></a>
+<a class="card" href="Risorsa.dc.html"><div class="x" style="height: 200px"></div><span class="k">WEBINAR · 40 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div></a>
+<a class="card" href="Risorsa.dc.html"><div class="x" style="height: 200px"></div><span class="k">GUIDE ·9 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div></a>
+<a class="card" href="Risorsa.dc.html"><div class="x" style="height: 200px"></div><span class="k">DATASHEET · PDF</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div></a>
+<a class="card" href="Risorsa.dc.html"><div class="x" style="height: 200px"></div><span class="k">GUIDE ·7 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div></a>
+<div style="grid-column: span 3; display: flex; justify-content: center; gap: 8px"><span class="chip" style="border-width: 3px">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">→</span></div>
+</section>
+
+<section class="s" style="height: 300px; display: flex; align-items: center; justify-content: space-between; gap: 48px">
+<div class="tag">05 NEWSLETTER · one guide a month</div>
+<div class="ls" style="width: 600px"><h2 class="h2">One guide a month, no spam.</h2><div class="l" style="width: 70%"></div></div>
+<div style="display: flex; gap: 12px; align-items: end"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Email<input type="email" style="width: 320px; height: 48px; border: 1.5px solid #2B2B2B; border-radius: 999px; background: transparent; box-sizing: border-box"></label><span class="btn pri">Subscribe</span></div>
+</section>
+
+<dc-import name="Footer" hint-size="1440px,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2628}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

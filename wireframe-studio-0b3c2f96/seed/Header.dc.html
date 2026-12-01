@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<header style="width: 1440px; height: 88px; box-sizing: border-box; padding: 0 64px; display: flex; align-items: center; gap: 40px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif; border-bottom: 1.5px solid #2B2B2B">
+<a href="Home.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0E0E0E">
+<span style="width: 36px; height: 36px; box-sizing: border-box; border: 1.5px solid #2B2B2B; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 600">M</span>
+<span style="font-size: 20px"><span style="font-weight: 400">midas</span> <b style="letter-spacing: 0.08em">MECHANICAL</b></span>
+</a>
+<nav aria-label="Main" style="display: flex; gap: 28px; font-size: 15px; flex-grow: 1">
+<a href="MeshFree.dc.html" style="color: #0E0E0E; text-decoration: none">Products ▾</a>
+<a href="Storie.dc.html" style="color: #0E0E0E; text-decoration: none">Stories</a>
+<a href="Risorse.dc.html" style="color: #0E0E0E; text-decoration: none">Resources</a>
+<a href="Eventi.dc.html" style="color: #0E0E0E; text-decoration: none">Events</a>
+<a href="ChiSiamo.dc.html" style="color: #0E0E0E; text-decoration: none">About</a>
+<a href="Contatti.dc.html" style="color: #0E0E0E; text-decoration: none">Contact</a>
+</nav>
+<span style="font-size: 14px">IT / EN</span>
+<a href="RevisioneCAD.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border: 1.5px solid #2B2B2B; border-radius: 999px; font-size: 14px; font-weight: 500; color: #0E0E0E; text-decoration: none">CAD review in 48h</a>
+<a href="ProvaGuidata.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border: 3px solid #0E0E0E; border-radius: 999px; font-size: 14px; font-weight: 600; color: #0E0E0E; text-decoration: none">Guided trial</a>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":88}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

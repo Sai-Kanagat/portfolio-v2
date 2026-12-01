@@ -1,0 +1,32 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-01T12:00:00Z"},
+  "title": "Midas Mechanical wireframe",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1840, "h": 960, "title": "Sitemap"},
+    "Home.dc.html": {"x": 0, "y": 1340, "w": 1440, "h": 5068, "title": "Home"},
+    "HomeMobile.dc.html": {"x": -470, "y": 1340, "w": 390, "h": 3444, "title": "Home, mobile 390"},
+    "MeshFree.dc.html": {"x": 1520, "y": 1340, "w": 1440, "h": 3828, "title": "MeshFree"},
+    "NFX.dc.html": {"x": 3040, "y": 1340, "w": 1440, "h": 2848, "title": "NFX"},
+    "ProvaGuidata.dc.html": {"x": 4560, "y": 1340, "w": 1440, "h": 1748, "title": "Guided trial"},
+    "RevisioneCAD.dc.html": {"x": 6080, "y": 1340, "w": 1440, "h": 2488, "title": "CAD review in 48h"},
+    "Storie.dc.html": {"x": 7600, "y": 1340, "w": 1440, "h": 2768, "title": "Stories"},
+    "Risorse.dc.html": {"x": 9120, "y": 1340, "w": 1440, "h": 2628, "title": "Resources"},
+    "Risorsa.dc.html": {"x": 10640, "y": 1340, "w": 1440, "h": 2888, "title": "Resource (article)"},
+    "Eventi.dc.html": {"x": 12160, "y": 1340, "w": 1440, "h": 2368, "title": "Events"},
+    "ChiSiamo.dc.html": {"x": 13680, "y": 1340, "w": 1440, "h": 3028, "title": "About"},
+    "Contatti.dc.html": {"x": 15200, "y": 1340, "w": 1440, "h": 1748, "title": "Contact"},
+    "Header.dc.html": {"x": 0, "y": 6808, "w": 1440, "h": 88, "title": "Component: Header"},
+    "Footer.dc.html": {"x": 1520, "y": 6808, "w": 1440, "h": 360, "title": "Component: Footer"}
+  },
+  "order": ["Main.dc.html", "Header.dc.html", "Footer.dc.html", "Home.dc.html", "HomeMobile.dc.html", "MeshFree.dc.html", "NFX.dc.html", "ProvaGuidata.dc.html", "RevisioneCAD.dc.html", "Storie.dc.html", "Risorse.dc.html", "Risorsa.dc.html", "Eventi.dc.html", "ChiSiamo.dc.html", "Contatti.dc.html"],
+  "notes": {
+    "t1": {"x": 0, "y": -300, "text": "midas MECHANICAL, lo-fi line wireframe", "kind": "title1", "maxW": 1840},
+    "legend": {"x": 1920, "y": 0, "w": 380, "text": "How to read it\n\nBox with an X: image, render or video.\nThin lines: body copy.\nOutlined pill: button. Heavier pill: primary CTA.\nGold tag top left: section name and what it does.\nGold pill: motion moment from PLAN_v2.\n\nHeadlines are English versions of the real copy from the current Italian demo. Structure only, no styling decisions.", "fill": "orange"},
+    "t2": {"x": -470, "y": 1040, "text": "Pages, desktop 1440 (mobile Home on the left)", "kind": "title1", "maxW": 16640},
+    "t3": {"x": 0, "y": 6508, "text": "Shared components", "kind": "title1", "maxW": 2960}
+  },
+  "designSystems": []
+}

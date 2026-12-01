@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CAD review in 48h wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#7A5618}
+.s{position:relative;box-sizing:border-box;border-bottom:1.5px dashed #2B2B2B;padding:72px 96px 56px;overflow:hidden}
+.tag{position:absolute;top:18px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;font-weight:500;color:#7A5618}
+.b{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box}
+.x{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px))}
+.l{border-top:1.5px solid #2B2B2B;height:0}
+.ls{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:15px;font-weight:500;color:#0E0E0E;text-decoration:none;box-sizing:border-box}
+.pri{border:3px solid #0E0E0E;font-weight:600}
+.h1{font-size:56px;line-height:1.06;font-weight:600;letter-spacing:-0.02em;margin:0}
+.h2{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin:0}
+.h3{font-size:20px;line-height:1.25;font-weight:600;margin:0}
+.k{font-size:13px;line-height:18px;color:#2B2B2B}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+.in{height:44px;border:1.5px solid #2B2B2B;border-radius:6px;box-sizing:border-box;background:transparent}
+.faq{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-top:1.5px solid #2B2B2B;font-size:17px;font-weight:500}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2488px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif">
+<dc-import name="Header" hint-size="1440px,88px"></dc-import>
+
+<section class="s" style="height: 760px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center">
+<div class="tag">01 HERO + FORM · offer left, upload form right, above the fold</div>
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 24px">
+<span class="k">Free · reply within 48 working hours</span>
+<h1 class="h1">Send your CAD. We'll show you what simulation can tell you in 48 hours.</h1>
+<div class="ls"><div class="l" style="width: 88%"></div><div class="l" style="width: 64%"></div></div>
+<div style="display: flex; gap: 12px; align-items: center"><span class="b" style="width: 20px; height: 20px; border-radius: 4px"></span><span class="k">NDA available on request</span></div>
+</div>
+<form class="b" style="grid-column: span 6; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<label class="f">Name<input class="in"></label><label class="f">Company<input class="in"></label>
+</div>
+<label class="f">Work email<input class="in" type="email"></label>
+<label class="f">What do you want to check?<textarea class="in" style="height: 88px"></textarea></label>
+<div class="b" style="height: 120px; border-style: dashed; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><b>Drop your CAD file</b><span class="k">STEP, IGES, Parasolid · max [XX] MB</span></div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 13px"><input type="checkbox" style="width: 20px; height: 20px">I accept the privacy policy</label>
+<span class="btn pri" style="width: 100%">Send for review</span>
+</form>
+</section>
+
+<section class="s" style="height: 440px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">02 WHAT YOU GET · three deliverables</div>
+<h2 class="h2">What you get.</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px"><div class="x" style="height: 120px"></div><h3 class="h3">Verification report</h3><div class="l" style="width: 80%"></div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div class="x" style="height: 120px"></div><h3 class="h3">Contours on your part</h3><div class="l" style="width: 80%"></div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div class="x" style="height: 120px"></div><h3 class="h3">30 minute call</h3><div class="l" style="width: 80%"></div></div>
+</div>
+</section>
+
+<section class="s" style="height: 360px; display: flex; flex-direction: column; gap: 40px">
+<div class="tag">03 TIMELINE · 0h to 48h</div>
+<h2 class="h2">How it works.</h2>
+<div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border-top: 1.5px solid #2B2B2B; padding-top: 24px">
+<div class="ls"><b>0h · You send the file</b><div class="l" style="width: 70%"></div></div>
+<div class="ls"><b>4h · An engineer writes to you</b><div class="l" style="width: 70%"></div></div>
+<div class="ls"><b>24h · Simulation</b><div class="l" style="width: 70%"></div></div>
+<div class="ls"><b>48h · Report and call</b><div class="l" style="width: 70%"></div></div>
+</div>
+</section>
+
+<section class="s" style="height: 480px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px">
+<div class="tag">04 FAQ · accordion, objection handling</div>
+<h2 class="h2" style="grid-column: span 4">FAQ.</h2>
+<div style="grid-column: span 8; display: flex; flex-direction: column">
+<div class="faq">Do my files stay confidential?<span>+</span></div>
+<div class="faq">Which formats do you accept?<span>+</span></div>
+<div class="faq">Do I need a licence already?<span>+</span></div>
+<div class="faq">What happens after 48 hours?<span>+</span></div>
+<div class="faq" style="border-bottom: 1.5px solid #2B2B2B">Is it really free?<span>+</span></div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="1440px,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2488}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

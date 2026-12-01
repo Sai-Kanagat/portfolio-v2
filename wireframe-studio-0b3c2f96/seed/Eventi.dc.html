@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Events wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#7A5618}
+.s{position:relative;box-sizing:border-box;border-bottom:1.5px dashed #2B2B2B;padding:72px 96px 56px;overflow:hidden}
+.tag{position:absolute;top:18px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;font-weight:500;color:#7A5618}
+.b{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box}
+.x{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px))}
+.l{border-top:1.5px solid #2B2B2B;height:0}
+.ls{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:15px;font-weight:500;color:#0E0E0E;text-decoration:none;box-sizing:border-box}
+.pri{border:3px solid #0E0E0E;font-weight:600}
+.h1{font-size:64px;line-height:1.04;font-weight:600;letter-spacing:-0.02em;margin:0}
+.h2{font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin:0}
+.k{font-size:13px;line-height:18px;color:#2B2B2B}
+.ev{display:grid;grid-template-columns:120px 200px 1fr 200px;gap:32px;align-items:center;padding:24px 0;border-top:1.5px solid #2B2B2B}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2368px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif">
+<dc-import name="Header" hint-size="1440px,88px"></dc-import>
+
+<section class="s" style="height: 400px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<div class="tag">01 INTRO · where to meet the engineers in person</div>
+<span class="k">Company / Events</span>
+<h1 class="h1">Where to meet us.</h1>
+<div class="l" style="width: 520px"></div>
+</section>
+
+<section class="s" style="height: 720px; display: flex; flex-direction: column">
+<div class="tag">02 UPCOMING · date, event, place, booking</div>
+<div style="display: flex; gap: 12px; margin-bottom: 24px"><span class="btn pri" style="height: 40px">All</span><span class="btn" style="height: 40px">Trade fairs</span><span class="btn" style="height: 40px">Webinars</span><span class="btn" style="height: 40px">Workshops</span></div>
+<div class="ev"><div class="x" style="height: 100px"></div><div class="ls"><b style="font-size: 22px">DD MMM</b><span class="k">Trade fair</span></div><div class="ls"><div class="l" style="width: 70%; border-top-width: 2.5px"></div><span class="k">City · Hall, stand [XX]</span></div><span class="btn pri">Book a meeting</span></div>
+<div class="ev"><div class="x" style="height: 100px"></div><div class="ls"><b style="font-size: 22px">DD MMM</b><span class="k">Webinar</span></div><div class="ls"><div class="l" style="width: 60%; border-top-width: 2.5px"></div><span class="k">Online · 45 min</span></div><span class="btn">Register</span></div>
+<div class="ev"><div class="x" style="height: 100px"></div><div class="ls"><b style="font-size: 22px">DD MMM</b><span class="k">Workshop</span></div><div class="ls"><div class="l" style="width: 66%; border-top-width: 2.5px"></div><span class="k">Parma · e-FEM office</span></div><span class="btn">Register</span></div>
+<div class="ev" style="border-bottom: 1.5px solid #2B2B2B"><div class="x" style="height: 100px"></div><div class="ls"><b style="font-size: 22px">DD MMM</b><span class="k">Conference</span></div><div class="ls"><div class="l" style="width: 56%; border-top-width: 2.5px"></div><span class="k">City · Venue</span></div><span class="btn">Details</span></div>
+</section>
+
+<section class="s" style="height: 480px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">03 PAST EVENTS · photos and recordings</div>
+<h2 class="h2">Past events.</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px"><div class="x" style="height: 180px"></div><div class="l" style="width: 80%"></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><div class="x" style="height: 180px"></div><div class="l" style="width: 80%"></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><div class="x" style="height: 180px"></div><div class="l" style="width: 80%"></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><div class="x" style="height: 180px"></div><div class="l" style="width: 80%"></div></div>
+</div>
+</section>
+
+<section class="s" style="height: 320px; display: flex; align-items: center; justify-content: space-between; gap: 48px">
+<div class="tag">04 FALLBACK CTA · can't attend, book a call</div>
+<div class="ls" style="width: 640px"><h2 class="h2">Can't make it?</h2><div class="l" style="width: 70%"></div></div>
+<div style="display: flex; gap: 16px"><a class="btn pri" href="Contatti.dc.html">Book a 30 min call</a><a class="btn" href="ProvaGuidata.dc.html">Guided trial</a></div>
+</section>
+
+<dc-import name="Footer" hint-size="1440px,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2368}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

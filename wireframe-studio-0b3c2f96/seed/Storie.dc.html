@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stories wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#7A5618}
+.s{position:relative;box-sizing:border-box;border-bottom:1.5px dashed #2B2B2B;padding:72px 96px 56px;overflow:hidden}
+.tag{position:absolute;top:18px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;font-weight:500;color:#7A5618}
+.b{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box}
+.x{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px))}
+.l{border-top:1.5px solid #2B2B2B;height:0}
+.ls{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:15px;font-weight:500;color:#0E0E0E;text-decoration:none;box-sizing:border-box}
+.pri{border:3px solid #0E0E0E;font-weight:600}
+.chip{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:14px}
+.h1{font-size:64px;line-height:1.04;font-weight:600;letter-spacing:-0.02em;margin:0}
+.h2{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin:0}
+.k{font-size:13px;line-height:18px;color:#2B2B2B}
+.card{display:flex;flex-direction:column;gap:14px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2768px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif">
+<dc-import name="Header" hint-size="1440px,88px"></dc-import>
+
+<section class="s" style="height: 420px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<div class="tag">01 INTRO · customer voice first</div>
+<span class="k">Company / Stories</span>
+<h1 class="h1" style="max-width: 900px">midas users, in their own words.</h1>
+<div class="l" style="width: 560px"></div>
+</section>
+
+<section class="s" style="height: 120px; padding-top: 48px; display: flex; gap: 12px; align-items: center">
+<div class="tag">02 FILTER · by sector and product</div>
+<span class="chip" style="border-width: 3px">All</span><span class="chip">Automotive</span><span class="chip">Machinery</span><span class="chip">Moulds</span><span class="chip">Energy</span><span class="chip">MeshFree</span><span class="chip">NFX</span>
+</section>
+
+<section class="s" style="height: 560px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center">
+<div class="tag">03 FEATURED STORY · problem, result, quote</div>
+<div class="x" style="grid-column: span 6; height: 400px"></div>
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 20px">
+<span class="k">FEATURED · Sector · Product</span>
+<div class="ls" style="gap: 18px"><div class="l" style="width: 96%; border-top-width: 2.5px"></div><div class="l" style="width: 70%; border-top-width: 2.5px"></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 20px 0; border-top: 1.5px solid #2B2B2B; border-bottom: 1.5px solid #2B2B2B">
+<div class="ls"><span style="font-size: 32px; font-weight: 600">[FIGURE]</span><span class="k">result verified by the customer</span></div>
+<div class="ls"><span style="font-size: 32px; font-weight: 600">[FIGURE]</span><span class="k">result verified by the customer</span></div>
+</div>
+<a href="Risorsa.dc.html" style="font-weight: 500">Read the story →</a>
+</div>
+</section>
+
+<section class="s" style="height: 900px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; row-gap: 48px">
+<div class="tag">04 STORY GRID · six per page, load more</div>
+<div class="card"><div class="x" style="height: 200px"></div><span class="k">Sector · Product</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div><div class="l" style="width: 50%"></div></div>
+<div class="card"><div class="x" style="height: 200px"></div><span class="k">Sector · Product</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div><div class="l" style="width: 50%"></div></div>
+<div class="card"><div class="x" style="height: 200px"></div><span class="k">Sector · Product</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div><div class="l" style="width: 50%"></div></div>
+<div class="card"><div class="x" style="height: 200px"></div><span class="k">Sector · Product</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div><div class="l" style="width: 50%"></div></div>
+<div class="card"><div class="x" style="height: 200px"></div><span class="k">Sector · Product</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div><div class="l" style="width: 50%"></div></div>
+<div class="card"><div class="x" style="height: 200px"></div><span class="k">Sector · Product</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 70%"></div><div class="l" style="width: 50%"></div></div>
+<div style="grid-column: span 3; display: flex; justify-content: center"><span class="btn">Load more</span></div>
+</section>
+
+<section class="s" style="height: 320px; display: flex; align-items: center; justify-content: space-between; gap: 48px">
+<div class="tag">05 CTA · invite their story</div>
+<div class="ls" style="width: 640px"><h2 class="h2">Show us where you simulate.</h2><div class="l" style="width: 70%"></div></div>
+<div style="display: flex; gap: 16px"><a class="btn pri" href="Contatti.dc.html">Tell us about your project</a><a class="btn" href="ProvaGuidata.dc.html">Guided trial</a></div>
+</section>
+
+<dc-import name="Footer" hint-size="1440px,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2768}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MeshFree wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#7A5618}
+.s{position:relative;box-sizing:border-box;border-bottom:1.5px dashed #2B2B2B;padding:72px 96px 56px;overflow:hidden}
+.tag{position:absolute;top:18px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;font-weight:500;color:#7A5618}
+.mo{display:inline-block;margin-left:8px;padding:0 8px;border:1.5px solid #B8893A;border-radius:999px}
+.b{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box}
+.x{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px))}
+.l{border-top:1.5px solid #2B2B2B;height:0}
+.ls{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:15px;font-weight:500;color:#0E0E0E;text-decoration:none;box-sizing:border-box}
+.pri{border:3px solid #0E0E0E;font-weight:600}
+.h1{font-size:76px;line-height:1.02;font-weight:600;letter-spacing:-0.02em;margin:0}
+.h2{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin:0}
+.h3{font-size:20px;line-height:1.25;font-weight:600;margin:0}
+.k{font-size:13px;line-height:18px;color:#2B2B2B}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.td{padding:16px 20px;border-top:1.5px solid #2B2B2B}
+</style>
+</helmet>
+<div style="width: 1440px; height: 3828px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif">
+<dc-import name="Header" hint-size="1440px,88px"></dc-import>
+
+<section class="s" style="height: 640px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center">
+<div class="tag">01 PRODUCT HERO · breadcrumb, mark, promise</div>
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 24px">
+<span class="k">Products / MeshFree</span>
+<div class="b" style="width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 12px">glyph</div>
+<h1 class="h1">MeshFree</h1>
+<div class="ls"><div class="l" style="width: 90%"></div><div class="l" style="width: 72%"></div></div>
+<div style="display: flex; gap: 16px"><a class="btn pri" href="ProvaGuidata.dc.html">Try it on your model</a><a class="btn" href="#">Datasheet PDF</a></div>
+</div>
+<div class="x" style="grid-column: span 6; height: 440px"></div>
+</section>
+
+<section class="s" style="height: 900px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px">
+<div class="tag">02 STICKY STORY · the page's argument<span class="mo">Motion: mesh dissolves, stress contour flows along load path</span></div>
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 120px; padding-top: 40px">
+<div class="ls"><span class="k">01</span><h2 class="h2">The step you can finally skip.</h2><div class="l" style="width: 90%"></div><div class="l" style="width: 70%"></div></div>
+<div class="ls"><span class="k">02</span><h3 class="h3">No mesh to prepare</h3><div class="l" style="width: 88%"></div><div class="l" style="width: 60%"></div></div>
+<div class="ls"><span class="k">03</span><h3 class="h3">Results on the original CAD</h3><div class="l" style="width: 88%"></div><div class="l" style="width: 60%"></div></div>
+</div>
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 12px; padding-top: 40px">
+<div class="x" style="height: 620px"></div>
+<span class="k">Pinned panel: same part, three states as the copy scrolls</span>
+</div>
+</section>
+
+<section class="s" style="height: 420px; display: flex; flex-direction: column; gap: 40px">
+<div class="tag">03 WORKFLOW · four steps in a row</div>
+<h2 class="h2">From CAD to verification.</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div class="b" style="padding: 20px; height: 160px; display: flex; flex-direction: column; gap: 12px"><b>1 · Import</b><div class="l" style="width: 80%"></div><div class="l" style="width: 50%"></div></div>
+<div class="b" style="padding: 20px; height: 160px; display: flex; flex-direction: column; gap: 12px"><b>2 · Constrain</b><div class="l" style="width: 80%"></div><div class="l" style="width: 50%"></div></div>
+<div class="b" style="padding: 20px; height: 160px; display: flex; flex-direction: column; gap: 12px"><b>3 · Solve</b><div class="l" style="width: 80%"></div><div class="l" style="width: 50%"></div></div>
+<div class="b" style="padding: 20px; height: 160px; display: flex; flex-direction: column; gap: 12px"><b>4 · Read</b><div class="l" style="width: 80%"></div><div class="l" style="width: 50%"></div></div>
+</div>
+</section>
+
+<section class="s" style="height: 620px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">04 COMPARISON · honest table, no invented numbers</div>
+<h2 class="h2">MESHFREE vs traditional FEM.</h2>
+<div class="b" style="display: grid; grid-template-columns: 2fr 1fr 1fr; font-size: 15px">
+<div style="padding: 16px 20px"><b>Criterion</b></div><div style="padding: 16px 20px"><b>MESHFREE</b></div><div style="padding: 16px 20px"><b>Traditional FEM</b></div>
+<div class="td">Geometry preparation</div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div>
+<div class="td">Mesh generation</div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div>
+<div class="td">Time to first result</div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div>
+<div class="td">Who uses it</div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div>
+<div class="td">When to choose the other</div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div><div class="td"><div class="l" style="width: 70%; margin-top: 10px"></div></div>
+</div>
+</section>
+
+<section class="s" style="height: 480px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">05 CAPABILITIES · six features, icon + line</div>
+<h2 class="h2">What you can check.</h2>
+<div class="g3" style="row-gap: 40px">
+<div style="display: flex; gap: 16px"><div class="b" style="width: 44px; height: 44px; flex-shrink: 0"></div><div class="ls" style="flex-grow: 1"><b>Linear static</b><div class="l" style="width: 80%"></div></div></div>
+<div style="display: flex; gap: 16px"><div class="b" style="width: 44px; height: 44px; flex-shrink: 0"></div><div class="ls" style="flex-grow: 1"><b>Modal</b><div class="l" style="width: 80%"></div></div></div>
+<div style="display: flex; gap: 16px"><div class="b" style="width: 44px; height: 44px; flex-shrink: 0"></div><div class="ls" style="flex-grow: 1"><b>Thermal</b><div class="l" style="width: 80%"></div></div></div>
+<div style="display: flex; gap: 16px"><div class="b" style="width: 44px; height: 44px; flex-shrink: 0"></div><div class="ls" style="flex-grow: 1"><b>Assemblies and contacts</b><div class="l" style="width: 80%"></div></div></div>
+<div style="display: flex; gap: 16px"><div class="b" style="width: 44px; height: 44px; flex-shrink: 0"></div><div class="ls" style="flex-grow: 1"><b>CAD integration</b><div class="l" style="width: 80%"></div></div></div>
+<div style="display: flex; gap: 16px"><div class="b" style="width: 44px; height: 44px; flex-shrink: 0"></div><div class="ls" style="flex-grow: 1"><b>Automatic report</b><div class="l" style="width: 80%"></div></div></div>
+</div>
+</section>
+
+<section class="s" style="height: 320px; display: flex; align-items: center; justify-content: space-between; gap: 48px">
+<div class="tag">06 CTA · trial on their own part</div>
+<div class="ls" style="width: 640px"><h2 class="h2">Try it on your model, not on a demo part.</h2><div class="l" style="width: 70%"></div></div>
+<div style="display: flex; gap: 16px"><a class="btn pri" href="ProvaGuidata.dc.html">Guided trial</a><a class="btn" href="RevisioneCAD.dc.html">Send your CAD</a></div>
+</section>
+
+<dc-import name="Footer" hint-size="1440px,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3828}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

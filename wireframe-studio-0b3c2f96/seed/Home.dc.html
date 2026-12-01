@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E0E0E}a:hover{color:#7A5618}
+.s{position:relative;box-sizing:border-box;border-bottom:1.5px dashed #2B2B2B;padding:72px 96px 56px;overflow:hidden}
+.tag{position:absolute;top:18px;left:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;font-weight:500;color:#7A5618}
+.mo{display:inline-block;margin-left:8px;padding:0 8px;border:1.5px solid #B8893A;border-radius:999px}
+.b{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box}
+.x{border:1.5px solid #2B2B2B;border-radius:8px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#2B2B2B calc(50% - 0.5px),#2B2B2B calc(50% + 0.5px),transparent calc(50% + 1px))}
+.l{border-top:1.5px solid #2B2B2B;height:0}
+.ls{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1.5px solid #2B2B2B;border-radius:999px;font-size:15px;font-weight:500;color:#0E0E0E;text-decoration:none;box-sizing:border-box}
+.pri{border:3px solid #0E0E0E;font-weight:600}
+.h1{font-size:76px;line-height:1.02;font-weight:600;letter-spacing:-0.02em;margin:0}
+.h2{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin:0}
+.h3{font-size:20px;line-height:1.25;font-weight:600;margin:0}
+.k{font-size:13px;line-height:18px;color:#2B2B2B}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 5068px; background: #EEECE8; color: #0E0E0E; font-family: Inter, sans-serif">
+<dc-import name="Header" hint-size="1440px,88px"></dc-import>
+
+<section class="s" style="height: 760px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center">
+<div class="tag">01 HERO · promise + two entry CTAs<span class="mo">Motion: logo assembly intro, Ken Burns render</span></div>
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 28px">
+<span class="k">Official midas reseller in Italy</span>
+<h1 class="h1">Simulate without meshing.</h1>
+<div class="ls"><div class="l" style="width: 92%"></div><div class="l" style="width: 84%"></div><div class="l" style="width: 60%"></div></div>
+<div style="display: flex; gap: 16px"><a class="btn pri" href="ProvaGuidata.dc.html">Guided trial</a><a class="btn" href="RevisioneCAD.dc.html">CAD review in 48h</a></div>
+<span class="k">An e-FEM engineer replies, not a bot</span>
+</div>
+<div class="x" style="grid-column: span 6; height: 520px"></div>
+</section>
+
+<section class="s" style="height: 140px; padding-top: 56px; display: flex; gap: 48px; align-items: center">
+<div class="tag">02 PROOF STRIP · partner logos<span class="mo">Motion: 40s marquee</span></div>
+<div class="x" style="width: 160px; height: 44px"></div><div class="x" style="width: 160px; height: 44px"></div><div class="x" style="width: 160px; height: 44px"></div><div class="x" style="width: 160px; height: 44px"></div><div class="x" style="width: 160px; height: 44px"></div><div class="x" style="width: 160px; height: 44px"></div>
+</section>
+
+<section class="s" style="height: 640px; display: flex; flex-direction: column; gap: 40px">
+<div class="tag">03 PRODUCTS · two tools, one partner</div>
+<h2 class="h2">Two tools, one partner.</h2>
+<div class="g2">
+<div class="b" style="padding: 24px; display: flex; flex-direction: column; gap: 16px"><div class="x" style="height: 220px"></div><h3 class="h3">MeshFree</h3><div class="ls"><div class="l" style="width: 90%"></div><div class="l" style="width: 70%"></div></div><a href="MeshFree.dc.html" style="font-weight: 500">Explore MeshFree →</a></div>
+<div class="b" style="padding: 24px; display: flex; flex-direction: column; gap: 16px"><div class="x" style="height: 220px"></div><h3 class="h3">midas NFX</h3><div class="ls"><div class="l" style="width: 90%"></div><div class="l" style="width: 70%"></div></div><a href="NFX.dc.html" style="font-weight: 500">Explore NFX →</a></div>
+</div>
+</section>
+
+<section class="s" style="height: 480px; display: flex; flex-direction: column; gap: 40px">
+<div class="tag">04 HOW IT WORKS · CAD to result in three steps</div>
+<h2 class="h2">Three steps, from CAD to result.</h2>
+<div class="g3">
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="width: 44px; height: 44px; border: 1.5px solid #2B2B2B; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600">1</span><h3 class="h3">Import your CAD</h3><div class="ls"><div class="l" style="width: 88%"></div><div class="l" style="width: 64%"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="width: 44px; height: 44px; border: 1.5px solid #2B2B2B; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600">2</span><h3 class="h3">Apply loads and constraints</h3><div class="ls"><div class="l" style="width: 88%"></div><div class="l" style="width: 64%"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="width: 44px; height: 44px; border: 1.5px solid #2B2B2B; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600">3</span><h3 class="h3">Read the result</h3><div class="ls"><div class="l" style="width: 88%"></div><div class="l" style="width: 64%"></div></div></div>
+</div>
+</section>
+
+<section class="s" style="height: 560px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">05 PHYSICS · every analysis type<span class="mo">Motion: tabs crossfade</span></div>
+<h2 class="h2">All the physics your engineering team needs.</h2>
+<div style="display: flex; gap: 12px"><span class="btn pri" style="height: 44px">Structural</span><span class="btn" style="height: 44px">CFD</span><span class="btn" style="height: 44px">Thermal</span><span class="btn" style="height: 44px">Dynamics</span></div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px">
+<div class="x" style="grid-column: span 7; height: 240px"></div>
+<div class="ls" style="grid-column: span 5; justify-content: center"><h3 class="h3">Linear and nonlinear structural analysis</h3><div class="l" style="width: 92%"></div><div class="l" style="width: 80%"></div><div class="l" style="width: 56%"></div></div>
+</div>
+</section>
+
+<section class="s" style="height: 260px">
+<div class="tag">06 NUMBERS · real figures only<span class="mo">Motion: count-up</span></div>
+<div class="g4" style="height: 100%; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 56px; font-weight: 600">2000</span><span class="k">midasIT founded</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 56px; font-weight: 600">110+</span><span class="k">Countries</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 56px; font-weight: 600">2008</span><span class="k">e-FEM since</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 56px; font-weight: 600">[N]</span><span class="k">[TO CONFIRM]</span></div>
+</div>
+</section>
+
+<section class="s" style="height: 520px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-content: center">
+<div class="tag">07 STORIES · one quote, link to Storie</div>
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 64px; line-height: 0.6">“</span>
+<div class="ls" style="gap: 20px"><div class="l" style="width: 96%; border-top-width: 2.5px"></div><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 66%; border-top-width: 2.5px"></div></div>
+<div style="display: flex; gap: 16px; align-items: center"><div class="x" style="width: 56px; height: 56px; border-radius: 50%"></div><span class="k">Name Surname · Role, Company</span></div>
+<a href="Storie.dc.html" style="font-weight: 500">All stories →</a>
+</div>
+<div class="x" style="grid-column: span 5; height: 340px"></div>
+</section>
+
+<section class="s" style="height: 420px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">08 EVENTS · next three dates</div>
+<div style="display: flex; justify-content: space-between; align-items: end"><h2 class="h2">Where to meet us.</h2><a href="Eventi.dc.html" style="font-weight: 500">Calendar →</a></div>
+<div style="display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 160px 1fr 220px 160px; gap: 24px; align-items: center; padding: 18px 0; border-top: 1.5px solid #2B2B2B"><b>DD MMM</b><div class="l" style="width: 60%"></div><span class="k">City, Trade fair</span><span class="btn" style="height: 40px">Book</span></div>
+<div style="display: grid; grid-template-columns: 160px 1fr 220px 160px; gap: 24px; align-items: center; padding: 18px 0; border-top: 1.5px solid #2B2B2B"><b>DD MMM</b><div class="l" style="width: 50%"></div><span class="k">City, Webinar</span><span class="btn" style="height: 40px">Book</span></div>
+<div style="display: grid; grid-template-columns: 160px 1fr 220px 160px; gap: 24px; align-items: center; padding: 18px 0; border-top: 1.5px solid #2B2B2B; border-bottom: 1.5px solid #2B2B2B"><b>DD MMM</b><div class="l" style="width: 56%"></div><span class="k">City, Workshop</span><span class="btn" style="height: 40px">Book</span></div>
+</div>
+</section>
+
+<section class="s" style="height: 480px; display: flex; flex-direction: column; gap: 32px">
+<div class="tag">09 RESOURCES · three latest guides</div>
+<div style="display: flex; justify-content: space-between; align-items: end"><h2 class="h2">Practical guides to designing with simulation.</h2><a href="Risorse.dc.html" style="font-weight: 500">All →</a></div>
+<div class="g3">
+<a href="Risorsa.dc.html" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none"><div class="x" style="height: 160px"></div><span class="k">GUIDE ·6 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 60%"></div></a>
+<a href="Risorsa.dc.html" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none"><div class="x" style="height: 160px"></div><span class="k">GUIDE ·8 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 60%"></div></a>
+<a href="Risorsa.dc.html" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none"><div class="x" style="height: 160px"></div><span class="k">CASE ·5 min</span><div class="l" style="width: 90%; border-top-width: 2.5px"></div><div class="l" style="width: 60%"></div></a>
+</div>
+</section>
+
+<section class="s" style="height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center">
+<div class="tag">10 CLOSING CTA · exit popup "Before you go…" triggers on leave intent</div>
+<h2 class="h2">Ready to simulate without meshing?</h2>
+<div class="l" style="width: 420px"></div>
+<div style="display: flex; gap: 16px"><a class="btn pri" href="ProvaGuidata.dc.html">Guided trial</a><a class="btn" href="Contatti.dc.html">Talk to an engineer</a></div>
+</section>
+
+<dc-import name="Footer" hint-size="1440px,360px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5068}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
