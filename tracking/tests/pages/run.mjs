@@ -18,8 +18,13 @@ const SKIP = /^(node_modules|\.git|dist|\.wrangler|ops|syndication|social-kit)$/
 const copy = (to) => fs.cpSync(REAL, to, { recursive: true, filter: (s) => !SKIP.test(path.basename(s)) || s === REAL });
 copy(PRE); copy(POST);
 const PRE_STAMPED = path.join(TMP, 'pre-stamped'); copy(PRE_STAMPED);
-// PRE is the unstamped baseline: the same pages with every codemod stamp removed (owned pages carried none before).
-const STRIP = (t) => t.replace(/ data-(track|zone|section|page-type)="[^"]*"/g, '').replace(/[ \t]*<script>window\.SK_CLARITY_ID='[^']*';<\/script>\n/g, '').replace(/((?:consent|analytics)\.js)\?v=[0-9a-f]+/g, '$1');
+// Recreate the unstamped baseline while preserving the paper's hand-assigned control IDs.
+const PAPER_CONTROL = /^article\.(?:orcid|anemia-pdf|anemia-code|toc-(?:data|ranking|calibration|utility|practice|integrity|paper)|github)$/;
+const STRIP = (t, file) => t
+  .replace(/ data-(track|zone|section|page-type)="([^"]*)"/g, (attr, type, value) =>
+    file === 'papers/anemia-cross-cohort.html' && type === 'track' && PAPER_CONTROL.test(value) ? attr : '')
+  .replace(/[ \t]*<script>window\.SK_CLARITY_ID='[^']*';<\/script>\n/g, '')
+  .replace(/((?:consent|analytics)\.js)\?v=[0-9a-f]+/g, '$1');
 const CM = path.join(REAL, 'tracking/codemod.mjs');
 const cm = (root, ...a) => { try { return { code: 0, out: execFileSync('node', [CM, '--root', root, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) }; } catch (e) { return { code: e.status, out: String(e.stdout) + String(e.stderr) }; } };
 
@@ -66,7 +71,7 @@ const hide = async (page) => { await page.evaluate(() => { Object.defineProperty
 const CMOD = await import(path.join(REAL, 'tracking/codemod.mjs'));
 const pages = CMOD.listPages(REAL);
 const PAGEFILES = CMOD.listPages(REAL, { all: true }).concat(['404.html']);
-for (const f of pages) for (const root of [PRE, PRE_STAMPED]) { const q = path.join(root, f); fs.writeFileSync(q, STRIP(fs.readFileSync(q, 'utf8'))); }
+for (const f of pages) for (const root of [PRE, PRE_STAMPED]) { const q = path.join(root, f); fs.writeFileSync(q, STRIP(fs.readFileSync(q, 'utf8'), f)); }
 
 // =============== codemod ===============
 console.log('codemod');
@@ -76,7 +81,8 @@ console.log('codemod');
   const rel = (() => { try { execFileSync('node', [CM, '--root', 'relative/dir'], { stdio: 'pipe' }); return 0; } catch (e) { return e.status; } })();
   ok(rel === 2, 'refuses a relative root (exit 2)');
   const a = cm(PRE_STAMPED);
-  ok(a.code === 0 && /25 pages, 25 changed/.test(a.out), 'first run stamps the unstamped baseline: ' + a.out.trim().split('\n').pop());
+  const firstSummary = a.out.trim().split('\n').pop();
+  ok(a.code === 0 && firstSummary.startsWith(`${pages.length} pages, ${pages.length} changed;`), 'first run stamps the unstamped baseline: ' + firstSummary);
   const snap = (root) => Object.fromEntries(PAGEFILES.filter((f) => fs.existsSync(path.join(root, f))).map((f) => [f, fs.readFileSync(path.join(root, f), 'utf8')]));
   const s1 = snap(POST);
   const b = cm(POST);
@@ -85,7 +91,7 @@ console.log('codemod');
   ok(JSON.stringify(s1) === JSON.stringify(s2), 'files are byte identical after the second run');
   ok(cm(POST, '--check').code === 0, '--check exits 0 on a stamped tree');
   ok(cm(PRE, '--check').code === 1, '--check exits 1 on the unstamped baseline');
-  { const t = fs.mkdtempSync(path.join(TMP, 'rt-')); fs.cpSync(PRE, t, { recursive: true }); cm(t); const same = pages.every((f) => fs.readFileSync(path.join(t, f), 'utf8') === s1[f]); ok(same, 'stripping every stamp and running the codemod again reproduces the stamped pages byte for byte'); }
+  { const t = fs.mkdtempSync(path.join(TMP, 'rt-')); fs.cpSync(PRE, t, { recursive: true }); cm(t); const same = pages.every((f) => fs.readFileSync(path.join(t, f), 'utf8') === s1[f]); ok(same, 'stripping generated stamps and running the codemod again reproduces the stamped pages byte for byte'); }
   // The pages other agents own (media, tools, 404). Their baseline is the committed version, read with `git show` (read-only).
   // Once the closing commit makes HEAD already stamped there is no baseline left, and the checks say so instead of passing.
   const OTHER = PAGEFILES.filter((f) => CMOD.OTHER_OWNERS.some((r) => r.test(f)));
