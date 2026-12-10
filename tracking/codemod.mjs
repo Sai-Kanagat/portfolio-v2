@@ -28,7 +28,7 @@ export const OTHER_OWNERS = [
   /^demos\/(hands|balls|audio|agora|poster|roas)\.html$/,
   /^(shadow-theatre|melt|cortex|ad-autopsy|positioning|hire)\/index\.html$/,
 ];
-const NOT_PAGES = [/^agency-os-/, /^wireframe-studio-/, /^google[0-9a-f]+\.html$/, /^(node_modules|dist|tracking|functions|workers|tools|ops|_gtm|assets|syndication|social-kit|\.wrangler|\.git)\//];
+const NOT_PAGES = [/^agency-os-/, /^centry-/, /^wireframe-studio-/, /^google[0-9a-f]+\.html$/, /^(node_modules|dist|tracking|functions|workers|tools|ops|_gtm|assets|syndication|social-kit|\.wrangler|\.git)\//];
 
 // Repeated items that are viewed rather than clicked get data-section so js/track.js times them (section_view).
 // cls: the class on the element; prefix: id prefix; from: 'href' names the item after its link, otherwise a counter.
